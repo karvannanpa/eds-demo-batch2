@@ -1,0 +1,955 @@
+/*
+ * Calculator (FD) - ICICI look, same approach as calculator-edu-loan / calculator-loan-emi:
+ * General / Senior Citizen toggle in a grey track, amount value box + orange-filled slider,
+ * grey quick-amount chips and payout pills, rate-slab cards and Years / Months / Days boxes
+ * in one grey panel, orange results panel with a darker maturity box and white CTA.
+ * Values from the source .fd-calculator-widget .fd-calc-gen computed styles
+ * (mobile < 600px, desktop >= 600px / >= 900px). The white card itself is the section style.
+ */
+
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
+.calculator-fd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calculator-fd .calculator-fd-header > * {
+  margin: 0;
+}
+
+.calculator-fd .calculator-fd-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.calculator-fd .calculator-fd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.calculator-fd fieldset {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.calculator-fd .calculator-fd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.calculator-fd .calculator-fd-label {
+  display: block;
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--icici-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+}
+
+/* --- pill radios (customer type, payout) --- */
+.calculator-fd .calculator-fd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calculator-fd .calculator-fd-pill-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.calculator-fd .calculator-fd-pill {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.calculator-fd .calculator-fd-pill:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+}
+
+.calculator-fd .calculator-fd-pill-input:checked + .calculator-fd-pill {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.calculator-fd .calculator-fd-pill-input:focus-visible + .calculator-fd-pill {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 1px;
+}
+
+/* customer type: segmented toggle on a grey track (source .tabs__list .CustomerType) */
+.calculator-fd .calculator-fd-choice-customer .calculator-fd-pills {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: #f1f3f3;
+}
+
+.calculator-fd .calculator-fd-choice-customer .calculator-fd-pill {
+  padding: 3.5px 12px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.calculator-fd .calculator-fd-choice-customer .calculator-fd-pill:hover {
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+}
+
+.calculator-fd .calculator-fd-choice-customer .calculator-fd-pill-input:checked + .calculator-fd-pill {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+/* payout (source .get__loan--duration) */
+.calculator-fd .calculator-fd-choice-payout {
+  margin-top: 24px;
+}
+
+/* --- amount / rate fields (source .range__slider) --- */
+.calculator-fd .calculator-fd-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calculator-fd .calculator-fd-field-head .calculator-fd-label {
+  margin: 0;
+}
+
+/* value box (source .range__slider-value) */
+.calculator-fd .calculator-fd-number {
+  box-sizing: border-box;
+  width: 88px;
+  height: 26px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  appearance: textfield;
+}
+
+.calculator-fd .calculator-fd-number::-webkit-outer-spin-button,
+.calculator-fd .calculator-fd-number::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.calculator-fd .calculator-fd-number:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 0;
+}
+
+/* slider track + thumb (source .range__slider_range__input) */
+.calculator-fd .calculator-fd-range {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 30px 0 8px;
+  border-radius: 24px;
+  background:
+    var(--calculator-fd-dots, none),
+    linear-gradient(
+      to right,
+      var(--icici-orange-vivid) var(--calculator-fd-fill, 0%),
+      #f1f2f3 var(--calculator-fd-fill, 0%)
+    );
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.calculator-fd .calculator-fd-range::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--icici-orange-vivid);
+  border-radius: 50%;
+  background: var(--icici-white);
+  transition: 0.2s ease-in-out;
+  appearance: none;
+}
+
+.calculator-fd .calculator-fd-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--icici-orange-vivid);
+  border-radius: 50%;
+  background: var(--icici-white);
+  transition: 0.2s ease-in-out;
+}
+
+.calculator-fd .calculator-fd-range::-moz-range-track {
+  background: transparent;
+}
+
+/* Thumb hover / focus / drag: 3px orange halo (source .range__slider_range__input:hover / :focus) */
+.calculator-fd .calculator-fd-range:hover::-webkit-slider-thumb,
+.calculator-fd .calculator-fd-range:focus::-webkit-slider-thumb,
+.calculator-fd .calculator-fd-range:active::-webkit-slider-thumb {
+  outline: 3px solid rgb(235 139 26 / 20%);
+}
+
+.calculator-fd .calculator-fd-range:hover::-moz-range-thumb,
+.calculator-fd .calculator-fd-range:focus::-moz-range-thumb,
+.calculator-fd .calculator-fd-range:active::-moz-range-thumb {
+  outline: 3px solid rgb(235 139 26 / 20%);
+}
+
+/*
+ * Tick labels under the track (source .fd-calc-gen .line-container .point): the label 2px below
+ * the track at the thumb centre for that value (the 2.5px dot is part of the track background,
+ * --calculator-fd-dots); clicking one sets the amount. FD mobile: labels 8px further left and the last one at 96% (source .point:last-child).
+ */
+.calculator-fd .calculator-fd-ticks {
+  position: relative;
+  height: 16px;
+  margin-top: -8px;
+  color: var(--icici-ink);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13.5px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-tick {
+  position: absolute;
+  top: 0;
+  left: calc(8px + (100% - 16px) * var(--calculator-fd-tick, 0));
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.calculator-fd .calculator-fd-tick:last-child {
+  left: calc(8px + (100% - 16px) * 0.96);
+}
+
+
+.calculator-fd .calculator-fd-tick-label {
+  position: absolute;
+  top: 2px;
+  left: -14px;
+  white-space: nowrap;
+}
+
+/* savings calculator (source .savings_calc): bolder mobile labels, no 8px shift, last at 100% */
+.calculator-fd.calculator-fd-savings .calculator-fd-ticks {
+  font-weight: 700;
+}
+
+.calculator-fd.calculator-fd-savings .calculator-fd-tick:last-child {
+  left: calc(8px + (100% - 16px) * var(--calculator-fd-tick, 1));
+}
+
+.calculator-fd.calculator-fd-savings .calculator-fd-tick-label {
+  left: -6px;
+}
+
+.calculator-fd .calculator-fd-bounds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--icici-ink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13.5px;
+}
+
+/* quick amounts (source .amout-btn-list): one scrollable row on mobile */
+.calculator-fd .calculator-fd-presets {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.calculator-fd .calculator-fd-preset {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  cursor: pointer;
+}
+
+.calculator-fd .calculator-fd-preset:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+}
+
+.calculator-fd .calculator-fd-preset[aria-pressed="true"] {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.calculator-fd .calculator-fd-preset:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: -1px;
+}
+
+/* --- rate slabs + tenure panel (source .best-rate_card) --- */
+.calculator-fd .calculator-fd-plan {
+  padding: 16px 8px 16px 16px;
+  border-radius: 8px;
+  background-color: var(--icici-grey-surface);
+}
+
+.calculator-fd .calculator-fd-slabs .calculator-fd-label {
+  margin-bottom: 16px;
+}
+
+.calculator-fd .calculator-fd-slab-list {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 16px;
+}
+
+.calculator-fd .calculator-fd-slab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calculator-fd .calculator-fd-slab[aria-pressed="true"] {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.calculator-fd .calculator-fd-slab:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 1px;
+}
+
+/* source .card-interest_badge */
+.calculator-fd .calculator-fd-slab-badge {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #c2fccf;
+  color: #115a3b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.calculator-fd .calculator-fd-slab-rate {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-slab-tenure {
+  color: var(--icici-slate);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-slab[aria-pressed="true"] .calculator-fd-slab-tenure {
+  color: var(--icici-white);
+}
+
+/* "OR" between slab cards and tenure (source .or-divider) */
+.calculator-fd .calculator-fd-or {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-or::before,
+.calculator-fd .calculator-fd-or::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background-color: var(--icici-disabled-text);
+}
+
+/* --- tenure (years / months / days, source .days-wrapper) --- */
+.calculator-fd .calculator-fd-tenure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calculator-fd .calculator-fd-tenure-part {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calculator-fd .calculator-fd-tenure .calculator-fd-number {
+  width: 42px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+}
+
+.calculator-fd .calculator-fd-plan .calculator-fd-tenure .calculator-fd-number {
+  background-color: var(--icici-white);
+}
+
+.calculator-fd .calculator-fd-tenure-label {
+  color: var(--icici-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-field-invalid .calculator-fd-number {
+  outline: 1px solid var(--icici-orange-dark);
+}
+
+/* --- results (orange panel, source .banner) --- */
+.calculator-fd .calculator-fd-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+/* maturity box (source .maturity-sec) */
+.calculator-fd .calculator-fd-result-primary {
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background-color: var(--icici-orange-dark);
+  text-align: center;
+}
+
+.calculator-fd .calculator-fd-result-primary .calculator-fd-result-label {
+  margin: 0 0 8px;
+  color: var(--icici-white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-result-primary .calculator-fd-result-label::after {
+  content: ":";
+}
+
+.calculator-fd .calculator-fd-result-primary .calculator-fd-result-value {
+  margin: 0;
+  color: var(--icici-white);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: 0.25px;
+}
+
+/* result grid (source .result-sec): two columns, label over value */
+.calculator-fd .calculator-fd-result-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 0;
+  margin: 0;
+}
+
+.calculator-fd .calculator-fd-result-list .calculator-fd-result[hidden] {
+  display: none;
+}
+
+/* right-hand column aligns right (source .result-sec), counting visible items only */
+.calculator-fd .calculator-fd-result-list .calculator-fd-result:nth-child(even of :not([hidden])) {
+  text-align: right;
+}
+
+.calculator-fd .calculator-fd-result-list dt {
+  color: var(--icici-white);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-result-list dt::after {
+  content: ":";
+}
+
+.calculator-fd .calculator-fd-result-list dd {
+  margin: 0;
+  color: var(--icici-white-smoke);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* benefits (source .note-items) */
+.calculator-fd .calculator-fd-notes {
+  display: grid;
+  gap: 12px;
+  margin: 34px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.calculator-fd .calculator-fd-notes li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--icici-white-smoke);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-notes li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 21px;
+  background: url("check-circle.svg") center / contain no-repeat;
+}
+
+/* CTAs (source .fd-cta-btn) */
+.calculator-fd .calculator-fd-cta {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+main .calculator-fd .calculator-fd-cta a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+  font-family: var(--button-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .calculator-fd .calculator-fd-cta a.button:any-link + a.button:any-link {
+  background-color: #ca5a12;
+  color: var(--icici-white);
+}
+
+main .calculator-fd .calculator-fd-cta a.button:hover {
+  background-color: var(--icici-grey-light);
+  color: var(--icici-ink);
+}
+
+main .calculator-fd .calculator-fd-cta a.button:any-link + a.button:hover {
+  background-color: var(--icici-orange-darker);
+  color: var(--icici-white);
+}
+
+main .calculator-fd .calculator-fd-cta a.button:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 0;
+}
+
+/* --- disclaimer (source .disclaimer-text) --- */
+.calculator-fd .calculator-fd-disclaimer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-fd .calculator-fd-disclaimer p,
+.calculator-fd .calculator-fd-disclaimer ul {
+  margin: 0;
+}
+
+.calculator-fd .calculator-fd-disclaimer ul {
+  padding-left: 18px;
+}
+
+.calculator-fd .calculator-fd-disclaimer a:any-link {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .calculator-fd .calculator-fd-label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+
+  .calculator-fd .calculator-fd-pill {
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+
+  .calculator-fd .calculator-fd-choice-customer .calculator-fd-pills {
+    border-radius: 16px;
+  }
+
+  .calculator-fd .calculator-fd-choice-customer .calculator-fd-pill {
+    padding: 8px 12px;
+    border-radius: 12px;
+    line-height: 19.6px;
+  }
+
+  /* payout: label left, pills right */
+  .calculator-fd .calculator-fd-choice-payout {
+    margin-top: 4px;
+  }
+
+  .calculator-fd .calculator-fd-choice-payout legend {
+    float: left;
+    margin: 6px 12px 0 0;
+  }
+
+  .calculator-fd .calculator-fd-choice-payout .calculator-fd-pills {
+    justify-content: flex-end;
+  }
+
+  .calculator-fd .calculator-fd-number {
+    width: 112px;
+    height: 32px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+
+  .calculator-fd .calculator-fd-range {
+    margin-top: 22px;
+  }
+
+  .calculator-fd .calculator-fd-ticks {
+    height: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.5px;
+  }
+
+  .calculator-fd .calculator-fd-tick:last-child {
+    left: calc(8px + (100% - 16px) * var(--calculator-fd-tick, 1));
+  }
+
+  .calculator-fd .calculator-fd-tick-label {
+    left: -6px;
+  }
+
+  .calculator-fd.calculator-fd-savings .calculator-fd-ticks {
+    height: 19px;
+    font-weight: 600;
+    line-height: 16.8px;
+    letter-spacing: 0.25px;
+  }
+
+  .calculator-fd .calculator-fd-tenure .calculator-fd-number {
+    width: 54px;
+  }
+
+  .calculator-fd .calculator-fd-presets {
+    flex-wrap: wrap;
+    margin-top: 20px;
+    overflow: visible;
+  }
+
+  .calculator-fd .calculator-fd-preset {
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+
+  .calculator-fd .calculator-fd-plan {
+    padding: 12px 16px;
+  }
+
+  .calculator-fd .calculator-fd-slabs .calculator-fd-label {
+    margin-bottom: 15px;
+  }
+
+  .calculator-fd .calculator-fd-slab {
+    padding: 8px 16px 16px;
+    border-radius: 16px;
+  }
+
+  .calculator-fd .calculator-fd-slab-rate {
+    font-weight: 600;
+    line-height: 28px;
+  }
+
+  .calculator-fd .calculator-fd-slab-tenure {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16.8px;
+  }
+
+  .calculator-fd .calculator-fd-results {
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+
+  .calculator-fd .calculator-fd-result-primary .calculator-fd-result-label {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .calculator-fd .calculator-fd-result-primary .calculator-fd-result-value {
+    font-size: 40px;
+    line-height: 56px;
+    letter-spacing: -2px;
+  }
+
+  .calculator-fd .calculator-fd-result-list dd {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .calculator-fd .calculator-fd-notes {
+    gap: 8px;
+    margin: 16px 0 0;
+  }
+
+  .calculator-fd .calculator-fd-notes li {
+    padding-left: 28px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+  }
+
+  .calculator-fd .calculator-fd-notes li::before {
+    width: 24px;
+    height: 24px;
+  }
+
+  main .calculator-fd .calculator-fd-cta a.button:any-link {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}
+
+/* Desktop: heading + inputs on the left, results panel spanning both on the right */
+@media (width >= 900px) {
+  .calculator-fd {
+    display: grid;
+    grid-template-columns: minmax(0, 685fr) minmax(0, 443fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 8px 32px;
+  }
+
+  .calculator-fd .calculator-fd-body {
+    display: contents;
+  }
+
+  .calculator-fd .calculator-fd-header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .calculator-fd .calculator-fd-form {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .calculator-fd .calculator-fd-results {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .calculator-fd .calculator-fd-disclaimer {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .calculator-fd .calculator-fd-plan {
+    margin-top: 24px;
+  }
+}
+
+/* Slab cards of other customers (e.g. Non-Callable FD slabs while Callable FD is selected) */
+.calculator-fd .calculator-fd-slab[hidden] {
+  display: none;
+}
+
+/* --- optional "Amount in words" row (source #rangesliderval-span::after) --- */
+.calculator-fd .calculator-fd-amount-words {
+  margin: 4px 0 0;
+  color: var(--icici-slate);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: right;
+}
+
+/* savings calculator: 12px words (source .savings_calc #rangesliderval-span::after) */
+.calculator-fd.calculator-fd-savings .calculator-fd-amount-words {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+}
+
+/* keeps the slider where it is without the words line (30px, 22px from 600px) */
+.calculator-fd .calculator-fd-amount-words + .calculator-fd-range {
+  margin-top: 11px;
+}
+
+/* --- optional "Maturity date" row: tenure OR date (source .diary-section) --- */
+.calculator-fd .calculator-fd-or-date {
+  margin: 12px 0;
+}
+
+.calculator-fd .calculator-fd-field-date .calculator-fd-number.calculator-fd-date {
+  width: 100%;
+  height: 40px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22.4px;
+}
+
+.calculator-fd .calculator-fd-plan .calculator-fd-date {
+  background-color: var(--icici-white);
+}
+
+.calculator-fd .calculator-fd-date::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+@media (width >= 600px) {
+  .calculator-fd .calculator-fd-amount-words + .calculator-fd-range {
+    margin-top: 3px;
+  }
+
+  /* tenure | OR | date on one row, OR as a short vertical divider */
+  .calculator-fd .calculator-fd-schedule {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .calculator-fd .calculator-fd-schedule .calculator-fd-field-tenure {
+    flex: 0 1 auto;
+  }
+
+  /* source .calender-wrapper: 200px date box on the right edge */
+  .calculator-fd .calculator-fd-schedule .calculator-fd-field-date {
+    flex: 0 1 200px;
+  }
+
+  .calculator-fd .calculator-fd-or-date {
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .calculator-fd .calculator-fd-or-date::before,
+  .calculator-fd .calculator-fd-or-date::after {
+    flex: 0 0 auto;
+    width: 1px;
+    height: 12px;
+  }
+
+  .calculator-fd .calculator-fd-or-date::after {
+    height: 6px;
+  }
+}

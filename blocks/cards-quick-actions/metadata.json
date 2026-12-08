@@ -1,0 +1,18 @@
+{
+  "variantName": "cards-quick-actions",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Single non-wrapping strip of icon quick actions; the primary action is an orange pill",
+    "description": "Light pink (#fdf4f4) rounded card (16px mobile, 32px from 600px) with a soft grey glow; the primary action is an orange pill (icon + white label); the other actions each show a round peach (#fde9dd) icon (44px mobile, 72px from 600px) with a dark label (below the icon on mobile, beside it from 600px). The row never wraps and scrolls horizontally on small screens."
+  },
+  "contentPattern": {
+    "structure": "one row per action, one cell holding an icon image and a link (same rows as cards-links); a bold link marks the primary (orange pill) action, otherwise the first row is the primary; a row without a link renders as plain text",
+    "description": "Repeating icon + label action links laid out as a horizontal strip. Content model kept from cards-links (one cell per row with a link) plus the icon."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Get-support / quick-action strips (source div.getsupport: Service request, Track applications, Smart lock, Block card, Report fraud; Raise a query on nri-banking).",
+  "reuseGuidance": "Use cards-links for wrapping grids of grey link pills with arrows and cards-redirect for large tiles. The pink card is drawn by the block itself; the light-pink section style named in the analysis is not defined in styles.css and is not needed.",
+  "sourceUrl": "https://www.icici.bank.in/"
+}

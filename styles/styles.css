@@ -1,83 +1,94 @@
+@import url('brand.css');
+
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * ICICI Bank - Edge Delivery Services
+ * Global styles migrated from https://www.icici.bank.in/ (tokens in brand.css)
  */
 
 :root {
+  /* --- legacy token names used by block CSS, mapped to ICICI values --- */
+
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: var(--icici-white); /* "white" surface; page bg is --page-background-color */
+  --text-color: var(--icici-slate);
+  --text-color-muted: var(--icici-grey-dark);
+  --text-color-subtle: var(--icici-slate);
+  --accent-color: var(--icici-orange);
+  --light-color: var(--icici-grey-surface);
+  --dark-color: var(--icici-ink);
+  --cream-color: var(--icici-page-bg);
+  --forest-color: var(--icici-charcoal);
+  --border-color: var(--icici-grey-border);
+  --border-color-light: var(--icici-grey-light);
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* spacing */
+  --section-padding: var(--section-gap) 0 0;
+  --container-narrow-max-width: 768px;
+  --container-padding: 0 var(--section-gutter);
+  --gap-xs: 12px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+  --gap-2xl: 48px;
+  --gap-3xl: 64px;
 
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  /* buttons */
+  --button-font-family: var(--body-font-family);
+  --button-transition: none; /* source CTAs switch state instantly */
+  --btn-shadow: transparent;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* transitions */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s ease;
 
-  /* nav height */
-  --nav-height: 64px;
+  /* border radii */
+  --border-radius-sm: 8px;
+  --card-border-radius: 16px;
+
+  /* card shared patterns */
+  --card-hover-shadow: 4px 4px 20px -4px rgb(0 0 0 / 10%); /* --grey-card-box-shadow-hover */
+  --card-hover-transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+
+  /* tag pill */
+  --tag-padding: 2px 8px;
+  --tag-font-size: 14px;
+  --tag-letter-spacing: 0.25px;
+
+  /* text link */
+  --text-link-letter-spacing: 0.25px;
+  --text-link-underline-offset: 2px;
+
+  /* brand */
+  --logo-icon-size: 32px;
+  --brand-letter-spacing: 0.25px;
+
+  /* footer */
+  --footer-link-color: var(--icici-grey-dark);
+
+  /* dark section / overlay text */
+  --text-on-dark: rgb(255 255 255 / 85%);
+  --text-on-dark-muted: rgb(255 255 255 / 55%);
+
+  /* glass card (dark section) */
+  --glass-bg: rgb(255 255 255 / 6%);
+  --glass-border: rgb(255 255 255 / 12%);
 }
 
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
-}
+/* --- RESET & BASE --- */
 
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
+  background-color: var(--page-background-color);
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
 }
 
 body.appear {
@@ -85,7 +96,10 @@ body.appear {
 }
 
 header {
-  height: var(--nav-height);
+  height: calc(var(--nav-height) + var(--nav-banner-height));
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 header .header,
@@ -98,26 +112,51 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
+/* --- TYPOGRAPHY --- */
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: var(--gap-md);
+  color: var(--heading-color);
   font-family: var(--heading-font-family);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 400;
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: var(--heading-letter-spacing-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  font-weight: 400;
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-letter-spacing-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+  font-weight: 700;
+}
 
 p,
 dl,
@@ -125,8 +164,48 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: var(--gap-md);
+}
+
+p {
+  color: var(--text-color);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+/* --- VERTICAL RHYTHM: Default content flow --- */
+
+/* Remove trailing margin on last child in any container */
+main .default-content-wrapper > *:last-child,
+main .section > div > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Button wrappers (CTA links) get breathing room above */
+main .default-content-wrapper p.button-wrapper {
+  margin-top: var(--gap-lg);
+  margin-bottom: 0;
+}
+
+/* Consecutive button wrappers: only the first gets the top gap */
+main .default-content-wrapper :is(p.button-wrapper + p.button-wrapper),
+main .default-content-wrapper .prosemirror-editor:has(p.button-wrapper) + .prosemirror-editor p.button-wrapper {
+  margin-top: 0;
+}
+
+/* Headings following body paragraphs need extra space above (article flow) */
+main .default-content-wrapper :is(p + p + h2, p + p + h3),
+main .default-content-wrapper .prosemirror-editor:has(p) + .prosemirror-editor:has(p) + .prosemirror-editor :is(h2, h3) {
+  margin-top: var(--gap-2xl);
+}
+
+main .default-content-wrapper :is(p + p + h4, p + p + h5),
+main .default-content-wrapper .prosemirror-editor:has(p) + .prosemirror-editor:has(p) + .prosemirror-editor :is(h4, h5) {
+  margin-top: var(--gap-xl);
 }
 
 code,
@@ -135,15 +214,34 @@ pre {
 }
 
 pre {
-  padding: 16px;
-  border-radius: 8px;
+  padding: var(--gap-md);
+  border-radius: var(--border-radius-sm);
   background-color: var(--light-color);
   overflow-x: auto;
   white-space: pre;
 }
 
+blockquote {
+  border-left: 4px solid var(--accent-color);
+  margin: var(--gap-lg) 0;
+  padding: var(--gap-md) var(--gap-lg);
+  font-style: italic;
+  font-size: var(--heading-font-size-l);
+  line-height: 1.4;
+}
+
+blockquote p {
+  margin-bottom: var(--gap-sm);
+  color: var(--text-color-subtle);
+}
+
+blockquote p:last-child,
+blockquote .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
 main > div {
-  margin: 40px 16px;
+  margin: 0;
 }
 
 input,
@@ -151,132 +249,10 @@ textarea,
 select,
 button {
   font: inherit;
+  letter-spacing: inherit;
 }
 
-/* links */
-a:any-link {
-  color: var(--link-color);
-  text-decoration: none;
-  overflow-wrap: break-word;
-}
-
-a:hover {
-  color: var(--link-hover-color);
-  text-decoration: underline;
-}
-
-/* buttons */
-p.button-wrapper {
-  margin: 12px 0;
-}
-
-a.button:any-link,
-button.button {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1.25;
-  text-decoration: none;
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-a.button[aria-disabled="true"],
-button.button:disabled {
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-a.button.primary,
-button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
-}
-
-a.button.primary:hover,
-a.button.primary:focus-visible,
-button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
-}
-
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary,
-button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
-  color: var(--text-color);
-}
-
-a.button.secondary:hover,
-a.button.secondary:focus-visible,
-button.button.secondary:hover,
-button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-/* high-impact call-to-action */
-a.button.accent,
-button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
-}
-
-a.button.accent:hover,
-a.button.accent:focus-visible,
-button.button.accent:hover,
-button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
-}
-
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
+/* --- IMAGES --- */
 
 main img {
   max-width: 100%;
@@ -295,31 +271,1049 @@ main img {
   width: 100%;
 }
 
-/* sections */
-main > .section {
-  margin: 40px 0;
+/* --- TAG PILL: shared eyebrow / category label --- */
+
+.tag-pill {
+  display: inline-block;
+  font-family: var(--body-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: var(--tag-letter-spacing);
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  padding: var(--tag-padding);
+  border-radius: 4px;
 }
 
-main > .section > div {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 24px;
+/* --- LINKS --- */
+
+a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  overflow-wrap: break-word;
 }
 
-main > .section:first-of-type {
-  margin-top: 0;
+a:hover {
+  color: var(--link-hover-color);
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+/* inline links inside running default-content text are underlined (source body copy) */
+main .default-content-wrapper p a:any-link:not(.button),
+main .default-content-wrapper li a:any-link:not(.button) {
+  text-decoration: underline;
+}
+
+/* focus ring — accessibility (source .user-is-tabbing :focus: 2px --slate-grey, 4px offset) */
+*:focus-visible {
+  outline: 2px solid var(--icici-slate);
+  outline-offset: 4px;
+}
+
+/* --- BUTTON SYSTEM --- */
+
+/* EDS button reset */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+/* Button wrappers — display consecutive buttons as a row */
+main p.button-wrapper {
+  display: inline-flex;
+  margin: 0 var(--gap-md) 0 0;
+}
+
+main p.button-wrapper:last-child,
+main .prosemirror-editor:last-child p.button-wrapper {
+  margin-right: 0;
+}
+
+p.button-wrapper {
+  margin: 0;
+}
+
+/* ICICI CTA (.button-btn): primary = <strong>, secondary = <em>, accent = <strong><em> */
+main a.button.primary:any-link,
+main a.button.secondary:any-link,
+main a.button.accent:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: var(--button-transition);
+}
+
+main a.button.primary:focus-visible,
+main a.button.secondary:focus-visible,
+main a.button.accent:focus-visible {
+  border-color: var(--icici-charcoal);
+  border-radius: var(--button-focus-border-radius);
+}
+
+/* Primary (on white): orange fill */
+main a.button.primary:any-link,
+main a.button.accent:any-link {
+  background-color: var(--icici-orange);
+  color: var(--icici-white-smoke);
+}
+
+main a.button.primary:hover,
+main a.button.accent:hover {
+  background-color: var(--icici-orange-light);
+  color: var(--icici-white-smoke);
+}
+
+main a.button.primary:active,
+main a.button.accent:active {
+  background-color: var(--icici-orange);
+}
+
+/* Secondary (on white): grey fill, orange text */
+main a.button.secondary:any-link {
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-orange-vivid);
+}
+
+main a.button.secondary:hover {
+  background-color: var(--icici-grey-surface-hover);
+  color: var(--icici-orange-vivid);
+}
+
+main a.button.secondary:active {
+  background-color: var(--icici-grey-surface);
+}
+
+/* button groups — stack on mobile */
+@media (width < 600px) {
+  .button-wrapper + .button-wrapper {
+    margin-top: var(--gap-sm);
+  }
+
+  .button-wrapper + .button-wrapper a.button,
+  .button-wrapper + .button-wrapper button.button {
+    width: 100%;
   }
 }
 
-/* section metadata */
+/* --- SECTIONS --- */
+
+main > .section {
+  margin: 0;
+  padding: var(--section-padding);
+}
+
+main > .section > div {
+  max-width: var(--container-max-width);
+  margin: auto;
+  padding: var(--container-padding);
+}
+
+/* Vertical spacing between adjacent block/content wrappers in the same section */
+main > .section > [class$="-wrapper"] + [class$="-wrapper"],
+main > .section > [class$="-wrapper"] + .default-content-wrapper,
+main > .section > .default-content-wrapper + [class$="-wrapper"] {
+  margin-top: var(--section-heading-gap);
+}
+
+main > .section:first-of-type:not(.white) {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Hide empty sections */
+main > .section:not(:has(> *)) {
+  display: none;
+}
+
+/* --- SECTION METADATA STYLES --- */
+
+/* Orange: full-bleed brand band (hero), white text, rounded bottom corners */
+main > .section.orange {
+  padding: 0;
+  border-radius: var(--hero-band-radius);
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+main > .section.orange h1,
+main > .section.orange h2,
+main > .section.orange h3,
+main > .section.orange h4,
+main > .section.orange h5,
+main > .section.orange h6,
+main > .section.orange p,
+main > .section.orange a:any-link:not(.button) {
+  color: var(--icici-white);
+}
+
+/* Orange band: CTAs (source .button--orange in hero) */
+main > .section.orange a.button.primary:any-link,
+main > .section.orange a.button.secondary:any-link,
+main > .section.orange a.button.accent:any-link {
+  padding: 14px;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+}
+
+@media (width >= 600px) {
+  main > .section.orange a.button.primary:any-link,
+  main > .section.orange a.button.secondary:any-link,
+  main > .section.orange a.button.accent:any-link {
+    font-weight: 700;
+  }
+}
+
+main > .section.orange a.button.primary:any-link,
+main > .section.orange a.button.accent:any-link {
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+}
+
+main > .section.orange a.button.primary:hover,
+main > .section.orange a.button.accent:hover {
+  background-color: var(--icici-grey-light);
+  color: var(--icici-ink);
+}
+
+main > .section.orange a.button.secondary:any-link {
+  padding: 14px 16px 14px 12px;
+  background-color: var(--icici-orange-dark);
+  color: var(--icici-white);
+}
+
+main > .section.orange a.button.secondary:hover {
+  background-color: var(--icici-orange-darker);
+  color: var(--icici-white);
+}
+
+@media (width >= 900px) {
+  main > .section.orange a.button.primary:any-link,
+  main > .section.orange a.button.secondary:any-link,
+  main > .section.orange a.button.accent:any-link {
+    border-radius: 12px;
+  }
+
+  main > .section.orange a.button.primary:focus-visible,
+  main > .section.orange a.button.secondary:focus-visible,
+  main > .section.orange a.button.accent:focus-visible {
+    border-radius: 14px;
+  }
+}
+
+/* White: rounded white card band on the grey page background */
+main > .section.white {
+  margin: var(--section-gap) max(var(--section-gutter), (100% - var(--container-max-width)) / 2) 0;
+  padding: var(--section-card-padding);
+  border-radius: var(--section-card-radius);
+  background-color: var(--icici-white);
+  box-shadow: var(--section-card-shadow);
+}
+
+main > .section.white > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* Light grey: rounded light-grey card band (conclusion / notice band), no shadow */
+main > .section.light-grey {
+  margin: var(--section-gap) max(var(--section-gutter), (100% - var(--container-max-width)) / 2) 0;
+  padding: var(--section-card-padding);
+  border-radius: var(--section-card-radius);
+  background-color: var(--icici-grey-band);
+}
+
+main > .section.light-grey > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* conclusion band copy (source .conclusion__wrap): small bold title, 14px+ text, line-high gaps */
+main > .section.light-grey .default-content-wrapper > h2,
+main > .section.light-grey .default-content-wrapper .prosemirror-editor h2 {
+  margin-bottom: var(--gap-sm);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.25px;
+}
+
+main > .section.light-grey .default-content-wrapper > :is(p, ul, ol) {
+  font-size: max(14px, var(--body-font-size-m));
+}
+
+main > .section.light-grey .default-content-wrapper > :is(p, ul, ol):not(:last-child) {
+  margin-bottom: calc(var(--body-line-height) * 1em);
+}
+
+main > .section.light-grey .default-content-wrapper > :is(ul, ol) {
+  padding-left: 30px;
+}
+
+main > .section.light-grey .default-content-wrapper > :is(ul, ol) li {
+  font-size: inherit;
+}
+
+@media (width >= 600px) {
+  main > .section.light-grey .default-content-wrapper > h2,
+main > .section.light-grey .default-content-wrapper .prosemirror-editor h2 {
+    margin-bottom: var(--gap-md);
+  }
+}
+
+/* Icon list (icon + title + text per item, see decorateIconLists) = grey feature cards */
+main .default-content-wrapper > ul.icon-cards,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-md);
+  margin: var(--section-heading-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .default-content-wrapper > ul.icon-cards > li,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards > li {
+  padding: var(--gap-lg);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--light-color);
+}
+
+main .default-content-wrapper > ul.icon-cards > li > p:first-child,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards > li > p:first-child {
+  margin: 0;
+  line-height: 0;
+}
+
+main .default-content-wrapper > ul.icon-cards > li > p:first-child img,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards > li > p:first-child img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+main .default-content-wrapper > ul.icon-cards > li > :is(h3, h4),
+main .default-content-wrapper .prosemirror-editor ul.icon-cards > li > :is(h3, h4) {
+  margin: var(--gap-md) 0 var(--gap-xs);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+main .default-content-wrapper > ul.icon-cards > li > p:last-child,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards > li > p:last-child {
+  margin: 0;
+}
+
+@media (width >= 600px) {
+  main .default-content-wrapper > ul.icon-cards,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  main .default-content-wrapper > ul.icon-cards,
+main .default-content-wrapper .prosemirror-editor ul.icon-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Split: two columns side by side (e.g. FAQs + Blogs, documents + steps).
+ * decorateSplitSections() in scripts.js wraps the content in
+ * .split-main / .split-aside columns, whatever its order. Without columns
+ * (not exactly two h2 groups or two blocks), the section stays one band.
+ * "white, split": each column is a white card. "split" alone: the columns sit
+ * on the page background (e.g. two redirect tiles).
+ * Column ratio from 900px: "cols-<n>-<m>" (source 12-column grid, a column of
+ * n spans = 104n - 24px of the 1224px container), else see the fallback below.
+ */
+main > .section.split:has(> .split-column) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap) var(--gap-lg);
+}
+
+main > .section.white.split:has(> .split-column) {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* split without cards: the section is the container, the columns are plain */
+main > .section.split:not(.white):has(> .split-column) {
+  margin: 0 max(var(--section-gutter), (100% - var(--container-max-width)) / 2);
+  padding: var(--section-gap) 0 0;
+}
+
+main > .section.split:not(.white) > .split-column {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* a lone block in a plain column stretches to the column height (equal-height tiles side by side) */
+main > .section.split:not(.white) > .split-column:has(> [class$="-wrapper"]:only-child),
+main > .section.split:not(.white) > .split-column > [class$="-wrapper"]:only-child {
+  display: grid;
+}
+
+main > .section.white.split > .split-column {
+  min-width: 0;
+  margin: 0;
+  padding: var(--section-card-padding);
+  border-radius: var(--section-card-radius);
+  background-color: var(--icici-white);
+  box-shadow: var(--section-card-shadow);
+}
+
+main > .section.split > .split-column > [class$="-wrapper"] + [class$="-wrapper"] {
+  margin-top: var(--section-heading-gap);
+}
+
+/* heading straight above a block: tighter gap */
+main > .section.split > .split-column > .default-content-wrapper:has(> h2:last-child) + [class$="-wrapper"] {
+  margin-top: var(--gap-lg);
+}
+
+/* label row between a heading and a block = ICICI orange tab pill */
+main > .section.split .default-content-wrapper > p.split-label,
+main > .section.split .default-content-wrapper .prosemirror-editor p.split-label {
+  display: inline-block;
+  margin: var(--gap-md) 0 0;
+  padding: 3px 12px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+}
+
+main > .section.split > .split-column > .default-content-wrapper:has(> p.split-label) + [class$="-wrapper"] {
+  margin-top: var(--gap-md);
+}
+
+/* standalone text link in a split column = ICICI text CTA (.button-cta--primary) */
+main > .section.split .default-content-wrapper > p.split-link,
+main > .section.split .default-content-wrapper .prosemirror-editor p.split-link {
+  margin-top: var(--gap-lg);
+}
+
+main > .section.split .default-content-wrapper > p.split-link > a:any-link,
+main > .section.split .default-content-wrapper .prosemirror-editor p.split-link > a:any-link {
+  display: inline-flex;
+  padding: 8px 4px;
+  border-radius: var(--border-radius-sm);
+  color: var(--icici-orange);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  text-decoration: none;
+}
+
+main > .section.split .default-content-wrapper > p.split-link > a:any-link:hover,
+main > .section.split .default-content-wrapper .prosemirror-editor p.split-link > a:any-link:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-orange-dark);
+}
+
+@media (width >= 900px) {
+  main > .section.split:has(> .split-column) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* fallback without a ratio: a carousel / checklist aside is a narrow (one-third) widget column */
+  main > .section.split:not([class*="cols-"]):has(> .split-aside :is(.cards-carousel, .cards-checklist)) {
+    grid-template-columns: minmax(0, 808fr) minmax(0, 392fr);
+  }
+
+  /* source column ratio (col-n = 104n - 24px) */
+  main > .section.split.cols-4-8:has(> .split-column) {
+    grid-template-columns: minmax(0, 392fr) minmax(0, 808fr);
+  }
+
+  main > .section.split.cols-5-7:has(> .split-column) {
+    grid-template-columns: minmax(0, 496fr) minmax(0, 704fr);
+  }
+
+  main > .section.split.cols-7-5:has(> .split-column) {
+    grid-template-columns: minmax(0, 704fr) minmax(0, 496fr);
+  }
+
+  main > .section.split.cols-8-4:has(> .split-column) {
+    grid-template-columns: minmax(0, 808fr) minmax(0, 392fr);
+  }
+}
+
+/*
+ * Heading on the page background straight above a white card: a section holding only a
+ * heading (no style) right before a white section. The card follows closely (source 16px);
+ * the heading sits closer to the content above than a card would (source 48-64px).
+ */
+main > .section:not(.white):has(> .default-content-wrapper:only-child > :is(h2, h3):only-child):has(+ .section.white) {
+  padding-top: min(var(--section-gap), var(--gap-3xl));
+}
+
+main > .section:not(.white):has(> .default-content-wrapper:only-child > :is(h2, h3):only-child) + .section.white {
+  margin-top: var(--gap-md);
+}
+
+/*
+ * Page title (no hero): a first section whose default content starts with the H1 (optionally
+ * after a one-line eyebrow such as "Online Demo"), on the page background (service / info pages). Source: breadcrumb + .rte-content title; the first card
+ * follows 40px below. CTAs in it are the source rte .button-cta (212px wide, 14px padding).
+ */
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) {
+  padding-top: var(--gap-xs);
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) + .section.white {
+  margin-top: 40px;
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper > p.button-wrapper,
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper .prosemirror-editor p.button-wrapper {
+  margin: var(--gap-md) 0 var(--gap-xl);
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) a.button.primary:any-link {
+  min-width: 212px;
+  padding: 13px; /* + 1px transparent focus border = source 14px */
+  border-radius: 12px;
+}
+
+/*
+ * Row of standalone links ending the page title (e.g. "Open Fixed Deposit / View interest rates /
+ * Details"): source rte CTA pills, the first one orange, the others orange tint.
+ * CSS-only: a last paragraph holding two or more links and no other element.
+ */
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper > p:last-child:has(> a:any-link + a:any-link):not(:has(> :not(a))),
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper .prosemirror-editor:last-child p:has(> a:any-link + a:any-link):not(:has(> :not(a))) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+  margin-top: var(--gap-xl);
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper > p:last-child:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link,
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper .prosemirror-editor:last-child p:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 212px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-orange);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  text-decoration: none;
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper > p:last-child:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link:hover,
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper .prosemirror-editor:last-child p:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link:hover {
+  background-color: var(--icici-grey-light);
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper > p:last-child:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link:first-child,
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper .prosemirror-editor:last-child p:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link:first-child {
+  background-color: var(--icici-orange);
+  color: var(--icici-white-smoke);
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper > p:last-child:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link:first-child:hover,
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) .default-content-wrapper .prosemirror-editor:last-child p:has(> a:any-link + a:any-link):not(:has(> :not(a))) > a:any-link:first-child:hover {
+  background-color: var(--icici-orange-light);
+}
+
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) > .default-content-wrapper > p:first-child:has(+ h1),
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) > .default-content-wrapper .prosemirror-editor:first-child p:has(+ h1),
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) > .default-content-wrapper .prosemirror-editor:first-child:has(p):has(+ .prosemirror-editor h1) p,
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) > .default-content-wrapper > :is(p:first-child + h1),
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) > .default-content-wrapper > .prosemirror-editor:first-child:has(p) + .prosemirror-editor h1 {
+  margin-bottom: var(--gap-sm); /* eyebrow / title / subtitle stack (source .rte-content, 8px) */
+}
+
+/* a block on the page background (not a white card) right after the page title: source 32px */
+main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) + .section:not(.white) {
+  padding-top: var(--gap-xl);
+}
+
+/* labelled notice paragraph (e.g. "Safety advisory: ...") straight after a white card: sits closer */
+main > .section.white + .section:has(> .default-content-wrapper:only-child > p:only-child > strong:first-child) {
+  padding-top: min(var(--section-gap), 46px);
+}
+
+@media (width >= 600px) {
+  main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) {
+    padding-top: var(--gap-lg);
+  }
+}
+
+@media (width >= 900px) {
+  main > .section:first-of-type:has(> .default-content-wrapper:first-child > :is(h1:first-child, p:first-child + h1)) {
+    padding-top: 40px;
+  }
+}
+
+/*
+ * Page-level tabs (Section Metadata "Page Tab | <label>", see decoratePageTabs() in scripts.js):
+ * white pill bar overlapping the bottom of the hero band, the active tab is a dark pill.
+ * Sections of inactive tabs carry the hidden attribute (also hides a tabs-container built from
+ * them). Eager CSS: the bar sits above the fold. Values from the source .tabs__list (credit-card).
+ */
+main > .section.page-tab-panel[hidden],
+main > .tabs-container:has(> .section.page-tab-panel[hidden]) {
+  display: none;
+}
+
+main > .page-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: -20px var(--section-gutter) 0;
+}
+
+main > .page-tabs .page-tabs-list {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+  border-radius: 50px;
+  background-color: var(--icici-white);
+  scrollbar-width: none;
+}
+
+main > .page-tabs .page-tabs-tab {
+  flex: 0 0 108px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 35px;
+  background-color: transparent;
+  color: var(--icici-slate);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+  text-align: center;
+  cursor: pointer;
+}
+
+main > .page-tabs .page-tabs-tab:hover {
+  color: var(--icici-ink);
+}
+
+main > .page-tabs .page-tabs-tab[aria-selected='true'] {
+  background-color: var(--icici-ink);
+  color: var(--icici-white);
+}
+
+main > .page-tabs .page-tabs-tab:focus-visible {
+  outline: 2px solid var(--icici-charcoal);
+  outline-offset: -4px;
+}
+
+main > .page-tabs .page-tabs-tab[aria-selected='true']:focus-visible {
+  outline-color: var(--icici-white);
+}
+
+@media (width >= 600px) {
+  main > .page-tabs {
+    margin-top: -35px;
+  }
+
+  main > .page-tabs .page-tabs-list {
+    padding: 8px;
+  }
+
+  main > .page-tabs .page-tabs-tab {
+    flex-basis: 186px;
+    min-height: 56px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+  }
+}
+
+/* Highlight / Light: light grey bg */
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
+}
+
+/* Dark: dark bg, white text */
+main > .section.dark {
+  background-color: var(--dark-color);
+  color: var(--background-color);
+}
+
+main > .section.dark h1,
+main > .section.dark h2,
+main > .section.dark h3,
+main > .section.dark h4,
+main > .section.dark h5,
+main > .section.dark h6 {
+  color: var(--background-color);
+}
+
+main > .section.dark p:not(.tag-pill) {
+  color: var(--text-on-dark);
+}
+
+main > .section.dark a:any-link:not(.button) {
+  color: var(--accent-color);
+}
+
+/* dark section: primary button inverts to white fill */
+main > .section.dark a.button.primary:any-link {
+  background-color: var(--background-color);
+  color: var(--dark-color);
+}
+
+main > .section.dark a.button.primary:hover {
+  background-color: var(--icici-grey-light);
+  color: var(--dark-color);
+}
+
+/* dark section: secondary button uses white outline */
+main > .section.dark a.button.secondary:any-link {
+  border-color: rgb(255 255 255 / 50%);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+main > .section.dark a.button.secondary:hover {
+  background-color: var(--background-color);
+  border-color: var(--background-color);
+  color: var(--dark-color);
+}
+
+/* dark section: focus ring uses white */
+main > .section.dark *:focus-visible {
+  outline-color: var(--background-color);
+}
+
+/* Accent: brand orange bg, white text (same treatment as orange) */
+main > .section.accent {
+  background-color: var(--accent-color);
+  color: var(--icici-white);
+}
+
+main > .section.accent h1,
+main > .section.accent h2,
+main > .section.accent h3,
+main > .section.accent h4,
+main > .section.accent h5,
+main > .section.accent h6,
+main > .section.accent p {
+  color: var(--icici-white);
+}
+
+main > .section.accent a.button.primary:any-link {
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+}
+
+main > .section.accent a.button.primary:hover {
+  background-color: var(--icici-grey-light);
+  color: var(--icici-ink);
+}
+
+main > .section.accent a.button.secondary:any-link {
+  background-color: var(--icici-orange-dark);
+  color: var(--icici-white);
+}
+
+main > .section.accent a.button.secondary:hover {
+  background-color: var(--icici-orange-darker);
+  color: var(--icici-white);
+}
+
+/* Secondary: light bg (kept for backward compatibility) */
+main > .section.secondary {
+  background-color: var(--light-color);
+}
+
+/* Narrow: constrains content to narrow max-width */
+main .section.narrow > div {
+  max-width: var(--container-narrow-max-width);
+}
+
+/*
+ * Center: centred intro (eyebrow, orange heading, description) and button groups above a
+ * block; blocks keep their own alignment. A note after the block (data disclaimer) sits
+ * at the end. Values from the source .financial-products__heading and .trust-and-key.
+ * The column gap (not sibling margins) spaces the items, so it also holds in the editor.
+ */
+main > .section.center .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  text-align: center;
+}
+
+main > .section.center .default-content-wrapper :is(h1, h2, h3, p) {
+  max-width: 100%;
   margin: 0;
-  padding: 40px 0;
+}
+
+main > .section.center .default-content-wrapper :is(h1, h2) {
+  color: var(--icici-orange);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 31.2px;
+  letter-spacing: normal;
+}
+
+main > .section.center .default-content-wrapper p {
+  color: var(--icici-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+}
+
+main > .section.center .default-content-wrapper p.button-wrapper {
+  margin: var(--gap-sm) 0 0;
+}
+
+main > .section.center .button-group {
+  justify-content: center;
+}
+
+main > .section.center > .default-content-wrapper + [class$="-wrapper"] {
+  margin-top: var(--gap-xl);
+}
+
+main > .section.center > .default-content-wrapper + .cards-stats-wrapper {
+  margin-top: 44px;
+}
+
+/* note after a block (e.g. "*Data as of ...") */
+main > .section.center > [class$="-wrapper"]:not(.default-content-wrapper) + .default-content-wrapper {
+  align-items: flex-end;
+  margin-top: var(--gap-md);
+  text-align: end;
+}
+
+main > .section.center > [class$="-wrapper"]:not(.default-content-wrapper) + .default-content-wrapper p {
+  color: var(--icici-slate);
+  font-size: 10px;
+  line-height: 15px;
+}
+
+@media (width >= 600px) {
+  main > .section.center .default-content-wrapper :is(h1, h2) {
+    font-size: 52px;
+    line-height: 72.8px;
+    letter-spacing: -2px;
+  }
+
+  main > .section.center .default-content-wrapper p {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+
+  main > .section.center > .default-content-wrapper + [class$="-wrapper"] {
+    margin-top: 40px;
+  }
+
+  main > .section.center > .default-content-wrapper + .cards-stats-wrapper {
+    margin-top: 44px;
+  }
+
+  main > .section.center > [class$="-wrapper"]:not(.default-content-wrapper) + .default-content-wrapper p {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16.8px;
+  }
+}
+
+/* Accent section: tag pill uses dark bg instead of accent */
+main .section.accent .tag-pill {
+  background-color: var(--dark-color);
+}
+
+main .section.dark.narrow h2 {
+  margin-bottom: var(--gap-lg);
+}
+
+/* --- ARTICLE BODY --- */
+
+/* article body — narrow reading column after hero (article) */
+.hero-container:has(.article) + .section > div {
+  max-width: var(--container-narrow-max-width);
+}
+
+/* image captions in article body */
+.hero-container:has(.article) + .section > div > :is(p:has(> img) + p),
+.hero-container:has(.article) + .section > div .prosemirror-editor:has(p > img) + .prosemirror-editor p {
+  font-size: var(--body-font-size-s);
+  color: var(--text-color-muted);
+  font-style: italic;
+  margin-top: -8px;
+}
+
+/* --- BUTTON GROUP --- */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs);
+  margin: var(--gap-xs) 0;
+}
+
+main .default-content-wrapper .button-group p.button-wrapper {
+  margin: 0;
+}
+
+/*
+ * --- PAGE LOAD INTRO (source body.animate-banner) ---
+ * scripts.js adds the .intro-overlay layer + html.intro-playing before the first paint
+ * (pages whose first block is hero-photo, not with reduced motion); scripts/intro.js adds
+ * .intro-run once the header logo is ready and ends the intro (html.intro-played).
+ * Measured on the source: a full-screen --pumpkin layer; the header waits 86px up; the
+ * header logo scales in near the centre, then flies into its slot; all linear.
+ * Logo positions are the source values: viewport-based below 1024px (mapped to 900px),
+ * relative to the 208 x 72 logo box (logo width x bar height) above.
+ */
+.intro-overlay {
+  display: none;
+}
+
+html.intro-playing {
+  --intro-logo-start: scale(1.5) translate(20vw, 37.5vh);
+  --intro-logo-hold: scale(1) translate(33vw, 50vh);
+
+  overflow: hidden; /* source: no scrolling during the intro */
+}
+
+.intro-playing .intro-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 99; /* under the header (100), over the page */
+  background-color: var(--icici-orange);
+}
+
+.intro-playing header {
+  transform: translateY(-86px);
+}
+
+.intro-playing header .nav-brand {
+  transform: var(--intro-logo-start);
+}
+
+.intro-playing header .nav-brand-link {
+  transform: scale(0);
+}
+
+.intro-run header {
+  animation: intro-header 0.25s linear 1.75s forwards;
+}
+
+.intro-run header .nav-brand {
+  animation: intro-logo-fly 1s linear 1s forwards;
+}
+
+.intro-run header .nav-brand-link {
+  animation: intro-logo-in 0.5s linear forwards;
+}
+
+@media (width >= 900px) {
+  html.intro-playing {
+    --intro-logo-start: scale(1.5) translate(150%, calc(var(--nav-height) * 4));
+    --intro-logo-hold: scale(1) translate(215%, calc(var(--nav-height) * 5));
+  }
+}
+
+@keyframes intro-logo-in {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-logo-fly {
+  0% {
+    transform: var(--intro-logo-start);
+  }
+
+  30%,
+  50% {
+    transform: var(--intro-logo-hold);
+  }
+
+  100% {
+    transform: scale(1) translate(0);
+  }
+}
+
+@keyframes intro-header {
+  from {
+    transform: translateY(-86px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* --- REDUCED MOTION — ACCESSIBILITY --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

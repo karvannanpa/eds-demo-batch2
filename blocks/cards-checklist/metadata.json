@@ -1,0 +1,30 @@
+{
+  "variantName": "cards-checklist",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Compact list of benefit/check items with a check icon, two columns from tablet up",
+    "description": "White rounded card with orange glow shadow below, on the light-grey page; green 'BEST FOR' pill; 2-column list of items with orange check icons. Tabs option: small pill tabs (active orange, inactive light grey) at the top of the card, one checklist per tab (Eligibility / Documents)."
+  },
+  "contentPattern": {
+    "structure": "one row per item, one cell of text; an optional icon image in the cell replaces the CSS check mark; optional 'Tab | <label>' rows start a tabbed group: the following item rows belong to that tab (a Tab row with an empty label is dropped with its rows) and the block renders a pill tab bar; rows before the first Tab row stay above the tabs",
+    "description": "Section hint is block: a repeating set of look-alike check items that flow and wrap in a 2-column grid; one-cell (no image) card rows, icon from CSS. Compact text-only items with a check icon in a 2-column list, no card chrome; differs from cards-article (image cards) and cards-feature (title + description tiles)."
+  },
+  "options": [
+    {
+      "class": "tabs",
+      "label": "Tabs (Tab | label rows)"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for short \"what you get\" lists of four to eight check items.",
+    "pagesUsing": [
+      "/customer-care"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards (cards-feature) for title + description tiles and cards (cards-article) for image cards.",
+  "sourceUrl": "https://www.icici.bank.in/campus-power"
+}

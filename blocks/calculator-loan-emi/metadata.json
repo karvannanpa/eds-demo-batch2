@@ -1,0 +1,28 @@
+{
+  "variantName": "calculator-loan-emi",
+  "baseBlock": "calculator",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Working loan EMI calculator (home loan, personal loan) with an optional Eligibility tab; inputs and results are built and computed in the browser",
+    "description": "White card; optional tab bar (EMI / Eligibility / Affordability / Balance Transfer on the home-loan page); left: heading and input rows (label, slider with tick marks, number box with Indian-grouped value, duration buttons on the source); right: orange results panel with large Monthly EMI, Total Interest and Total Payable, white CTA button (Apply now / CHECK ELIGIBILITY); disclaimer and amortization-schedule toggle below. Loan-type variant (homepage \"Choose Your Loan\", nri-banking): tab bar of loan types (Personal, Home, Vehicle, Education, Gold) with optional icons; Amount slider; tenure preset pills (12 Months / 2 Year / 5 Year / Custom); orange results panel with \"Interest rate @ x %\" (editable), large EMI, total interest/payable, feature notes and two CTAs (dark-orange Details, white Apply now)."
+  },
+  "contentPattern": {
+    "structure": "all rows optional, any order within a tab: heading row (block title before any Tab row, panel heading after one); calculator key row (e.g. \"home-loan\"); tab rows \"Tab | EMI\" / \"Tab | Eligibility\" (rows after a tab row belong to it; unsupported tabs such as Affordability are ignored with their rows); EMI input rows \"Loan Amount | default | min | max | step\", \"Interest Rate | ...\", \"Loan Tenure (Years) | ...\" (\"(Months)\" in the label switches the unit); Eligibility input rows \"Monthly Income | ...\", \"Existing EMIs | ...\", \"Interest Rate | ...\", \"Loan Tenure (Years) | ...\", \"FOIR | 50\"; results labels row (one cell, one paragraph per label); CTA row (link only); disclaimer row (remaining text, links allowed); optional \"currency | INR\" and \"locale | en-IN\" rows; loan-type tabs: \"Tab | <any label>\" (optional icon image in the label cell) becomes an EMI tab when it has a \"Rate | 10.85\" row (rate shown, editable, in the results panel instead of a slider) and/or a \"Tenure presets | 12M | 2Y | 5Y | Custom\" row (preset buttons; values in M/Months or Y/Year; Custom reveals the tenure slider from the tab's tenure row); \"Notes | text | text\" lists feature notes in the results panel; a CTA row may hold several links (e.g. Details, Apply now). These quick rows also work in an EMI tab or without tabs. A non-EMI/Eligibility tab without Rate or Tenure presets is still dropped with its rows (e.g. Affordability); optional '<input label> ticks | 20L | 1Cr | ... | 10Cr' rows (slider tick labels; '1Cr (70%)' places one; derived from min / max when absent), 'Amount in words | no' (amount in words is shown under currency boxes by default), and 'Tenure presets' rows in EMI / Eligibility tabs too",
+    "description": "Interactive component (form inputs and computed results) cannot be authored as default content; a custom 'calculator' block holding tabs, labels, ranges, CTA and disclaimer as authorable rows. Same row model as calculator-edu-loan, plus Tab rows."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for loan EMI calculators (home loan, personal loan). EMI = P*r*(1+r)^n/((1+r)^n-1) with r the monthly rate and n the months. Eligibility: affordable EMI = income x FOIR (default 50%) - existing EMIs; eligible amount = EMI x ((1+r)^n-1)/(r(1+r)^n). Missing rows fall back to home-loan defaults: amount 20,00,000 (20,00,000 to 10,00,00,000, step 1,000), rate 8% (7 to 18, step 0.01), tenure 5 years (1 to 30); eligibility income 1,00,000 (25,000 to 50,00,000), existing EMIs 20,000 (0 to 50,00,000), rate 8% (1 to 20), tenure 10 years (1 to 30). For a personal loan author e.g. \"Loan Amount | 5,00,000 | 50,000 | 50,00,000 | 1,000\", \"Interest Rate | 10.25 | 10.25 | 15 | 0.01\", \"Loan Tenure (Months) | 12 | 12 | 72 | 1\". Loan-type tabs: EMI as above with the authored Rate and the selected preset tenure (12M = 12 months, 2Y = 24 months).",
+    "pagesUsing": [
+      "/index",
+      "/personal-banking/loans/home-loan",
+      "/personal-banking/loans/personal-loan",
+      "/nri-banking"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Reuse for any amortizing loan EMI calculator. Without Tab rows it renders a single EMI calculator with no tab bar. Affordability and Balance Transfer tabs from the home-loan source are not implemented and are skipped if authored. Duration preset buttons are modelled by the Tenure presets row; the amortization schedule is not. The Gold tab of the homepage source (ornament weight / carat calculator) is not modelled: author it as a loan-type tab with Rate and Tenure presets for a plain EMI estimate, or leave it out. Education loans with Section 80E tax benefit use calculator-edu-loan.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/loans/home-loan"
+}

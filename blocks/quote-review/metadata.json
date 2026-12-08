@@ -1,0 +1,18 @@
+{
+  "variantName": "quote-review",
+  "baseBlock": "quote",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Customer review card: initial-letter avatar, reviewer name, star rating and quotation",
+    "description": "White card with blue glow; 3 light-grey review cards in a row, each with an initial-letter avatar circle, reviewer name, rating with orange star, and quote text.\nWhite card with blue glow; 3 light-grey review cards in a row, each with an initial-letter avatar circle, reviewer name, rating with orange star, and quote text.\nWhite card with blue glow; 3 light-grey review cards in a row, each with an initial-letter avatar circle, reviewer name, rating with orange star, and quote text."
+  },
+  "contentPattern": {
+    "structure": "row 1: quotation; row 2: attribution with avatar initial, name and rating as separate paragraphs (initial optional, derived from the name). Alternatively one row per review: quotation | attribution, which renders several reviews in a 3-column grid",
+    "description": "A customer quotation outside an interactive component is a quote block; avatar initial, name and rating belong in the block. Name and rating are kept out of headings. Customer review: initial-letter avatar, name, star rating and quote in a light-grey card; no quote block exists in the project.\nSame as above. Customer review: initial-letter avatar, name, star rating and quote in a light-grey card; no quote block exists in the project.\nSame as above. Customer review: initial-letter avatar, name, star rating and quote in a light-grey card; no quote block exists in the project."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use one block per review, or several rows in one block for a review row.",
+  "reuseGuidance": "Name and rating are plain text, never headings.",
+  "sourceUrl": "https://www.icici.bank.in/campus-power"
+}

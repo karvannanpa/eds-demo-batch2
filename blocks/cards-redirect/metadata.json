@@ -1,0 +1,35 @@
+{
+  "variantName": "cards-redirect",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Redirect tiles: each tile is one link with a title, optional subtitle and an arrow",
+    "description": "Rounded tiles (16px radius on mobile, 32px from tablet), title 40px (60px from tablet) regular white. Default: dark tile (source .redirection__dark): charcoal gradient, orange arrow at the bottom right, soft shadow image at the bottom. Orange option (.redirection__orange): orange tile (#F0792E on mobile, #EF6F1F from tablet) with a white arrow at the top right; with a subtitle it uses the source medium layout (right-aligned subtitle, 20px title on mobile). Dark option (.redirection__dark--help, contact tile): charcoal gradient tile (16px padding / radius on mobile, 32px from tablet), title 48px (60px from tablet), contact items below: label 12px (14px bold from tablet) light grey, text links 20px white, CTA links as translucent white pills with a thin arrow; from tablet the CTA column sits to the right aligned to the bottom, from desktop the items are right-aligned next to a soft shadow image at the bottom left."
+  },
+  "contentPattern": {
+    "structure": "one row per tile, one body cell: title (h2/h3 or <p><strong>), optional subtitle (heading or paragraph; &nbsp;-only paragraphs are dropped), and the tile link as the last paragraph (a linked title also works); contact tile (dark option): the title, then a label paragraph and a link paragraph per contact item (bold link = CTA button)",
+    "description": "Single-link tiles; the whole tile becomes the link, inner links are unwrapped to avoid nested anchors. Heading elements keep their level. Rows with more than one link are contact tiles: the tile is not a link, its links stay (text links and bold CTA links)."
+  },
+  "options": [
+    {
+      "class": "orange",
+      "label": "Orange"
+    },
+    {
+      "class": "dark",
+      "label": "Dark (contact tile)"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for one to three redirect tiles that send the visitor to a related page ('Secure your banking: Smart Lock', 'Capital Gains Account Scheme (CGAS)'). Add the orange option when the source tile has .redirection__orange. Add the dark option for the 'Need Help? Contact Us' contact tile (.redirection__dark--help) with several contact links.",
+    "pagesUsing": [
+      "/customer-care",
+      "/personal-banking/deposits/fixed-deposit/fd-calculator"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards (cards-links) for lists of several links per card and cards (cards-product) for product tiles with features and CTAs.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/ways-to-bank/mobile-banking/imobile"
+}

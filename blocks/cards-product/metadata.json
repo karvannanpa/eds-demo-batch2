@@ -1,0 +1,30 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Product cards (credit cards, savings programmes, FD plans, net-banking services) with card art or a coloured title band, a 'Best for' pill, tagline, feature bullets and CTAs",
+    "description": "Horizontal scroll-snap carousel, 3 cards visible on desktop with prev/next arrows. Light-grey cards (#F4F5F7, 24px radius); card art overlaps the top with an orange badge ('Hot selling'). Cards without art get a coloured header band holding a white title (orange, maroon gradient, navy, cycling). Green 'Best for' pill, 18px semibold tagline, orange check-circle feature bullets, orange pill primary CTA and orange text-link secondary CTA. Catalogue option: category chips (orange outline, active filled) above a 2/3/4-column grid of card-banner images with tagline, name with an arrow and a dark pill CTA."
+  },
+  "contentPattern": {
+    "structure": "one row per card: [image (optional)] | [body]. Body, in order, every item optional: badge paragraph (before the title), h3 title (link allowed), label paragraph (green pill, first paragraph after the title), h4 tagline, ul of features, CTA paragraphs (<strong><a> = primary, plain <a> = secondary). Optional last row 'View all | <text and link>'. Catalogue option: body is h3 linked name, tagline paragraph, CTA paragraph, plus a third cell with the comma-separated categories ('Lifestyle & Entertainment, Travel Benefits')",
+    "description": "Repeating product tiles with a fixed internal order; carousel by default, filterable grid for the credit-card catalogue. The block builds the filter chips ('All' plus every category in first-seen order) and filters client-side; de-duplication of repeated cards is the import parser's job."
+  },
+  "options": [
+    {
+      "class": "catalogue",
+      "label": "Catalogue (filterable card catalogue)"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for product suggestion carousels: 'Get the best Credit Card', 'Choose A Programme', 'Pick The Right Fixed Deposit Plan', 'Services offered by Net Banking'. Use the catalogue option for the full credit-card list with category filters.",
+    "pagesUsing": [
+      "/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards (cards-carousel) for blog/video cards shown one at a time, cards (cards-checklist) for plain check lists and cards (cards-redirect) for single-link redirect tiles. Category labels are matched exactly, so author them consistently across cards.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card"
+}

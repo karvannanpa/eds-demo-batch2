@@ -1,0 +1,244 @@
+/* stylelint-disable no-descending-specificity */
+
+/*
+ * Table (rates) - authorable rate / notice table with optional pill tabs.
+ * Source: .interest-rates-table (FD rates, amount-slab tabs, grouped header) and
+ * .text-rte RTE tables (FD penalty table, ATM/branch notices).
+ * Source breakpoints 691px / 1024px map to 600px / 900px.
+ */
+
+/* --- scroll region: rounded bordered card, scrolls horizontally on small screens --- */
+.table-rates .table-rates-scroll {
+  overflow-x: auto;
+  border: 1px solid #cdcfd0;
+  border-radius: 32px;
+  background-color: var(--icici-white);
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-rates .table-rates-scroll:focus-visible {
+  outline: 2px solid var(--icici-slate);
+  outline-offset: 2px;
+}
+
+/* source RTE tables are 38.75rem wide below 691px, so they scroll inside the card */
+.table-rates table {
+  width: 100%;
+  min-width: 38.75rem;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--icici-ink);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+.table-rates caption {
+  padding: 16px 24px 0;
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  text-align: start;
+  caption-side: top;
+}
+
+.table-rates th,
+.table-rates td {
+  padding: 24px;
+  border: 0;
+  border-top: 1px solid #eaebeb;
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: baseline;
+}
+
+/* header rows */
+.table-rates thead th,
+.table-rates thead td {
+  padding: 16px 24px;
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.table-rates tbody td {
+  background-color: var(--icici-white);
+}
+
+/* row headers: fully bold data cells */
+.table-rates tbody th {
+  font-weight: 700;
+}
+
+.table-rates td p,
+.table-rates th p {
+  margin: 0;
+}
+
+.table-rates td :is(p, .prosemirror-editor) + :is(p, .prosemirror-editor),
+.table-rates th :is(p, .prosemirror-editor) + :is(p, .prosemirror-editor) {
+  margin-top: 8px;
+}
+
+.table-rates td a:any-link,
+.table-rates th a:any-link {
+  color: var(--icici-orange);
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+/* --- grouped (multi-row header) rate tables: centred cells with column dividers ---
+ * Source .interest-rates-table: the table has its own border inside the card, header
+ * dividers are #eaebeb, body dividers #e0e0e0, and body rows are 48px tall.
+ */
+.table-rates .table-rates-grouped {
+  border: 1px solid #cdcfd0;
+  border-radius: 32px;
+}
+
+.table-rates .table-rates-grouped th,
+.table-rates .table-rates-grouped td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table-rates .table-rates-grouped thead th,
+.table-rates .table-rates-grouped thead td {
+  padding: 15.5px 16px;
+  border-left: 1px solid #eaebeb;
+}
+
+/* second and later header rows of a grouped header */
+.table-rates .table-rates-grouped thead tr + tr th {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+}
+
+.table-rates .table-rates-grouped tbody td,
+.table-rates .table-rates-grouped tbody th {
+  height: 48px;
+  padding: 10px;
+  border-top-color: #e0e0e0;
+  border-left: 1px solid #e0e0e0;
+  font-size: 12px;
+}
+
+.table-rates .table-rates-grouped tbody .table-rates-label {
+  background-color: var(--icici-grey-surface);
+}
+
+.table-rates .table-rates-grouped tbody .table-rates-col-start {
+  border-left: 0;
+}
+
+/* --- tabs option ("Tab | label" rows): pill tab bar, one table per panel ---
+ * Source: .interest-rates-table .tabs-list. The bar is padded by 6px (and pulled
+ * back by -6px) so its focus ring is not clipped by the scroll overflow.
+ */
+.table-rates.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.table-rates.tabs .table-rates-tabs {
+  display: flex;
+  gap: 8px;
+  margin: -6px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.table-rates.tabs .table-rates-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.table-rates.tabs .table-rates-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--icici-grey-band);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: var(--body-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.table-rates.tabs .table-rates-tab:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+}
+
+.table-rates.tabs .table-rates-tab[aria-selected="true"] {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.table-rates.tabs .table-rates-tab:focus-visible {
+  outline: 2px solid var(--icici-slate);
+  outline-offset: 4px;
+}
+
+.table-rates.tabs .table-rates-panel[hidden] {
+  display: none;
+}
+
+@media (width >= 600px) {
+  .table-rates table {
+    min-width: max(100%, calc(var(--table-rates-columns, 1) * 100px));
+    font-size: var(--body-font-size-m);
+  }
+
+  .table-rates thead th,
+  .table-rates thead td,
+  .table-rates tbody th {
+    font-weight: 700;
+  }
+
+  .table-rates .table-rates-grouped thead tr:first-child th {
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+  }
+
+  .table-rates .table-rates-grouped thead tr + tr th {
+    font-size: 14px;
+  }
+
+  .table-rates .table-rates-grouped tbody td,
+  .table-rates .table-rates-grouped tbody th {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .table-rates.tabs .table-rates-tab {
+    padding: 6px 12px;
+    line-height: var(--button-line-height);
+  }
+}
+
+@media (width >= 900px) {
+  .table-rates .table-rates-grouped thead th,
+  .table-rates .table-rates-grouped thead td {
+    padding: 16px 24px;
+  }
+
+  .table-rates .table-rates-grouped thead tr:first-child th {
+    height: 64px;
+    font-size: var(--body-font-size-m);
+  }
+
+  .table-rates.tabs {
+    gap: 32px;
+  }
+}

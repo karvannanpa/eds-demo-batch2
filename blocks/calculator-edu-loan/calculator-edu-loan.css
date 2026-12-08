@@ -1,0 +1,471 @@
+/*
+ * Calculator (education loan) — ICICI look: tinted input groups on the left,
+ * orange results panel with white CTA on the right.
+ * Values from the source .education-loan-calculator .edu-loan__calc computed styles.
+ */
+
+.calculator-edu-loan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-header > * {
+  margin: 0;
+}
+
+.calculator-edu-loan .calculator-edu-loan-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* --- Inputs --- */
+.calculator-edu-loan .calculator-edu-loan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Input group (source .accordion-container) */
+.calculator-edu-loan .calculator-edu-loan-group {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 24px;
+  background-color: #fcfcfd;
+}
+
+.calculator-edu-loan .calculator-edu-loan-group legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 0;
+  color: var(--icici-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22.4px;
+  letter-spacing: 0.25px;
+}
+
+/* Slider field (source .range__slider): label stacked over slider + value box */
+.calculator-edu-loan .calculator-edu-loan-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 86px;
+  align-items: center;
+  column-gap: 12px;
+  clear: both;
+}
+
+.calculator-edu-loan .calculator-edu-loan-field + .calculator-edu-loan-field {
+  margin-top: 40px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-controls {
+  display: contents;
+}
+
+.calculator-edu-loan .calculator-edu-loan-label {
+  grid-column: 1 / -1;
+  color: var(--icici-ink);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.25px;
+}
+
+/* Value box (source .range__slider-value) */
+.calculator-edu-loan .calculator-edu-loan-number {
+  grid-column: 2;
+  grid-row: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+  appearance: textfield;
+}
+
+.calculator-edu-loan .calculator-edu-loan-number::-webkit-outer-spin-button,
+.calculator-edu-loan .calculator-edu-loan-number::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+/* Slider track + thumb (source .range__slider_range__input) */
+.calculator-edu-loan .calculator-edu-loan-range {
+  grid-column: 1;
+  grid-row: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 8px;
+  margin: 12px 0;
+  border-radius: 24px;
+  background:
+    var(--calculator-edu-loan-dots, none),
+    linear-gradient(
+      to right,
+      var(--icici-orange-vivid) var(--calculator-edu-loan-fill, 0%),
+      #f1f2f3 var(--calculator-edu-loan-fill, 0%)
+    );
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.calculator-edu-loan .calculator-edu-loan-range::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--icici-orange-vivid);
+  border-radius: 50%;
+  background: var(--icici-white);
+  transition: 0.2s ease-in-out;
+  appearance: none;
+}
+
+.calculator-edu-loan .calculator-edu-loan-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--icici-orange-vivid);
+  border-radius: 50%;
+  background: var(--icici-white);
+  transition: 0.2s ease-in-out;
+}
+
+.calculator-edu-loan .calculator-edu-loan-range::-moz-range-track {
+  background: transparent;
+}
+
+/* Thumb hover / focus / drag: 3px orange halo (source .range__slider_range__input:hover / :focus) */
+.calculator-edu-loan .calculator-edu-loan-range:hover::-webkit-slider-thumb,
+.calculator-edu-loan .calculator-edu-loan-range:focus::-webkit-slider-thumb,
+.calculator-edu-loan .calculator-edu-loan-range:active::-webkit-slider-thumb {
+  outline: 3px solid rgb(235 139 26 / 20%);
+}
+
+.calculator-edu-loan .calculator-edu-loan-range:hover::-moz-range-thumb,
+.calculator-edu-loan .calculator-edu-loan-range:focus::-moz-range-thumb,
+.calculator-edu-loan .calculator-edu-loan-range:active::-moz-range-thumb {
+  outline: 3px solid rgb(235 139 26 / 20%);
+}
+
+/*
+ * Tick labels under the track (source .line-container .point): the label 2px below the track at
+ * the thumb centre for that value (the 2.5px dot is part of the track background,
+ * --calculator-edu-loan-dots); clicking one sets the slider.
+ */
+.calculator-edu-loan .calculator-edu-loan-ticks {
+  position: relative;
+  grid-column: 1;
+  grid-row: 3;
+  align-self: start;
+  height: 16px;
+  margin-top: -12px;
+  color: var(--icici-ink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13.5px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-tick {
+  position: absolute;
+  top: 0;
+  left: calc(8px + (100% - 16px) * var(--calculator-edu-loan-tick, 0));
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* mobile: the last label at 96% so it stays inside the track (source .point:last-child) */
+.calculator-edu-loan .calculator-edu-loan-tick:last-child {
+  left: calc(8px + (100% - 16px) * 0.96);
+}
+
+
+.calculator-edu-loan .calculator-edu-loan-tick-label {
+  position: absolute;
+  top: 2px;
+  left: -14px;
+  white-space: nowrap;
+}
+
+/* Amount in words under the value box (source #rangesliderval-span::after) */
+.calculator-edu-loan .calculator-edu-loan-words {
+  grid-column: 2;
+  grid-row: 3;
+  place-self: start end;
+  width: max-content;
+  margin: 4px 0 0;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Income slab select (source .edu__select) */
+.calculator-edu-loan .calculator-edu-loan-field-tax {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 12px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 4px 36px 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--icici-grey-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23161616' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 20px;
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* --- Results (source .banner) --- */
+.calculator-edu-loan .calculator-edu-loan-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 24px;
+  background-color: var(--icici-orange);
+  color: var(--icici-white-smoke);
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-primary p {
+  margin: 0;
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-primary .calculator-edu-loan-result-label {
+  color: var(--icici-white-smoke);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22.4px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-primary .calculator-edu-loan-result-value {
+  color: var(--icici-white);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-list .calculator-edu-loan-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25em;
+  color: var(--icici-white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-list dt::after {
+  content: ":";
+}
+
+.calculator-edu-loan .calculator-edu-loan-result-list dd {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* CTA pinned to the bottom of the panel (source .banner .button) */
+.calculator-edu-loan .calculator-edu-loan-cta {
+  display: flex;
+  flex-grow: 1;
+  align-items: flex-end;
+  margin: 25px 0 0;
+}
+
+main .calculator-edu-loan .calculator-edu-loan-cta a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+  font-family: var(--button-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .calculator-edu-loan .calculator-edu-loan-cta a.button:hover {
+  background-color: var(--icici-grey-light);
+  color: var(--icici-ink);
+}
+
+main .calculator-edu-loan .calculator-edu-loan-cta a.button:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 0;
+}
+
+/* --- Disclaimer (source .disclaimer-text) --- */
+.calculator-edu-loan .calculator-edu-loan-disclaimer {
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-edu-loan .calculator-edu-loan-disclaimer > * {
+  margin: 0;
+}
+
+.calculator-edu-loan .calculator-edu-loan-disclaimer a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (width >= 600px) {
+  /* Slider row: label | slider | value box */
+  .calculator-edu-loan .calculator-edu-loan-field {
+    grid-template-columns: 131px minmax(0, 1fr) 96px;
+    column-gap: 40px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-label {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-range {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-number {
+    grid-column: 3;
+    grid-row: 1;
+    height: 32px;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-ticks {
+    grid-column: 2;
+    grid-row: 2;
+    height: 19px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16.8px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-tick:last-child {
+    left: calc(8px + (100% - 16px) * var(--calculator-edu-loan-tick, 1));
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-tick-label {
+    left: -6px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-words {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  /* Income slab: label left, select right */
+  .calculator-edu-loan .calculator-edu-loan-field-tax {
+    grid-template-columns: minmax(0, 1fr) 224px;
+    column-gap: 12px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-field-tax .calculator-edu-loan-select {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-results {
+    padding: 24px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-result-primary .calculator-edu-loan-result-value {
+    font-size: 40px;
+    line-height: 56px;
+    letter-spacing: -2px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-result-list .calculator-edu-loan-result {
+    font-size: 16px;
+    line-height: 22.4px;
+  }
+
+  .calculator-edu-loan .calculator-edu-loan-result-list dd {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  main .calculator-edu-loan .calculator-edu-loan-cta a.button:any-link {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}
+
+@media (width >= 900px) {
+  .calculator-edu-loan .calculator-edu-loan-body {
+    grid-template-columns: minmax(0, 685fr) minmax(0, 443fr);
+    align-items: stretch;
+    gap: 32px;
+  }
+}
+
+@media (width >= 1200px) {
+  .calculator-edu-loan .calculator-edu-loan-form {
+    gap: 32px;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-carousel",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Blog/article cards shown one at a time with prev/next buttons and swipe (scroll-snap)",
+    "description": "Two white cards side by side (about 2/3 and 1/3): left FAQ accordion with 'VIEW ALL FAQs' link at the bottom; right 'Blogs' heading, orange 'Blogs' pill, single-item carousel of blog cards (image, title, READ NOW) with prev/next arrows."
+  },
+  "contentPattern": {
+    "structure": "one row per card: image cell (optional) | body cell with heading, optional text and a link (e.g. READ NOW)",
+    "description": "Dynamic list: each item links to a detail page (blog article) and the list is paged with prev/next arrows, so it is Cards (carousel presentation in the variant). Image + title + READ NOW blog cards shown one at a time with prev/next arrows; content matches cards-article but the paged carousel layout is a different presentation."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for narrow side columns that page through article cards.",
+    "pagesUsing": [
+      "/personal-banking/deposits/fixed-deposit/fd-calculator"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards (cards-article) for a static list of the same card content.",
+  "sourceUrl": "https://www.icici.bank.in/campus-power"
+}

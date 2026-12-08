@@ -1,0 +1,259 @@
+/*
+ * Cards (checklist) - list of items with a check icon.
+ * Source: .product-redirection-list (check look) and
+ * .product-eligibility__description-list (authored icon look, e.g. required documents).
+ * Source breakpoints 691px / 1024px map to 600px / 900px.
+ */
+
+/* --- check look (default) --- */
+.cards-checklist .cards-checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-checklist .cards-checklist-item {
+  display: flex;
+  gap: 4px;
+}
+
+.cards-checklist .cards-checklist-icon {
+  flex: 0 0 auto;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: url('check-circle.svg') no-repeat 0 0 / 100% 100%;
+}
+
+.cards-checklist .cards-checklist-body {
+  min-width: 0;
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+.cards-checklist .cards-checklist-body p {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* --- titled items (H3 title + text, e.g. contact details, fraud reporting) ---
+ * Source: .whygetitfromus__item. The check sits inline before the title, the text
+ * below starts under the check; a trailing standalone link is a text CTA.
+ */
+.cards-checklist .cards-checklist-list:has(h3) {
+  gap: 32px;
+}
+
+.cards-checklist .cards-checklist-item:has(h3) {
+  display: flow-root;
+}
+
+.cards-checklist .cards-checklist-item:has(h3) .cards-checklist-icon {
+  float: left;
+  width: 16px;
+  height: 16px;
+  margin: 3px 4px 0 0;
+}
+
+.cards-checklist .cards-checklist-item:has(h3) .cards-checklist-body {
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+.cards-checklist .cards-checklist-body h3 {
+  margin: 0 0 4px;
+  color: var(--text-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+.cards-checklist .cards-checklist-item:has(h3) .cards-checklist-body a:any-link {
+  text-decoration: underline;
+}
+
+/* trailing link on its own line ("Know more") = ICICI text CTA */
+.cards-checklist .cards-checklist-item:has(h3) .cards-checklist-body p + p:last-child > a:any-link:only-child {
+  display: inline-flex;
+  padding: 8px 4px;
+  border-radius: 8px;
+  color: var(--icici-orange);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.cards-checklist .cards-checklist-item:has(h3) .cards-checklist-body p + p:last-child > a:any-link:only-child:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-orange-dark);
+}
+
+@media (width >= 600px) {
+  .cards-checklist .cards-checklist-item:has(h3) .cards-checklist-icon {
+    width: 20px;
+    height: 20px;
+    margin: 4px 8px 0 0;
+  }
+
+  .cards-checklist .cards-checklist-body h3 {
+    margin-bottom: 8px;
+  }
+
+  .cards-checklist .cards-checklist-item:has(h3) .cards-checklist-body p + p:last-child > a:any-link:only-child {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-checklist .cards-checklist-list:has(h3) {
+    gap: 40px 32px;
+  }
+}
+
+/* --- authored icon look (icon image in the cell) --- */
+.cards-checklist:has(.cards-checklist-icon-custom) .cards-checklist-list {
+  gap: 2px;
+}
+
+.cards-checklist .cards-checklist-icon-custom {
+  width: 14px;
+  height: 14px;
+  margin: 2px 0;
+  background: none;
+  line-height: 0;
+}
+
+.cards-checklist .cards-checklist-icon-custom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cards-checklist .cards-checklist-item:has(.cards-checklist-icon-custom) .cards-checklist-body {
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+@media (width >= 600px) {
+  .cards-checklist .cards-checklist-list {
+    gap: 20px;
+  }
+
+  .cards-checklist .cards-checklist-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cards-checklist:has(.cards-checklist-icon-custom) .cards-checklist-list {
+    gap: 8px;
+  }
+
+  .cards-checklist .cards-checklist-icon-custom {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-checklist .cards-checklist-list:not(:has(.cards-checklist-icon-custom)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-checklist .cards-checklist-icon:not(.cards-checklist-icon-custom) {
+    margin-top: 6px;
+  }
+}
+
+/* --- tabs option ("Tab | label" rows): pill tab bar, one list per panel ---
+ * Source: .product-eligibility .tabs-small. The tab bar is padded by 6px (and
+ * pulled back by -6px) so its focus ring is not clipped by the scroll overflow.
+ */
+.cards-checklist.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cards-checklist.tabs .cards-checklist-tabs {
+  display: flex;
+  gap: 12px;
+  margin: -6px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cards-checklist.tabs .cards-checklist-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-checklist.tabs .cards-checklist-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cards-checklist.tabs .cards-checklist-tab:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+}
+
+.cards-checklist.tabs .cards-checklist-tab[aria-selected="true"] {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.cards-checklist.tabs .cards-checklist-tab:focus-visible {
+  outline: 2px solid var(--icici-slate);
+  outline-offset: 4px;
+}
+
+.cards-checklist.tabs .cards-checklist-panel[hidden] {
+  display: none;
+}
+
+@media (width >= 600px) {
+  .cards-checklist.tabs {
+    gap: 26px;
+  }
+
+  .cards-checklist.tabs .cards-checklist-tab {
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+    letter-spacing: 0.25px;
+  }
+}

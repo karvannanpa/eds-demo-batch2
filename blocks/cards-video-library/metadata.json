@@ -1,0 +1,30 @@
+{
+  "variantName": "cards-video-library",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Filterable library of video cards (search, favourites, two-level product type filter, load more)",
+    "description": "White filter card ('Filter' title, orange 'Clear All' text button; search pill with a magnifier, 'By Video Type' All / Favourites toggle, 'By Product Type' grey dropdown with a chevron) above a 3-column grid of white video cards (thumbnail with rounded top corners, grey uppercase 'PERSONAL | ACTIVATIONS' pill, title, heart button). 2 columns on tablet, 1 on mobile; on mobile the filters open in a bottom sheet from a funnel icon next to the search box."
+  },
+  "contentPattern": {
+    "structure": "one row per video: image cell (thumbnail) | body cell with a 'Category | Subcategory' paragraph and a heading with the title link; optional settings rows: 'Search | <placeholder>', 'No results | <message>', 'Load more | <button label>'",
+    "description": "Cards content model (image | body) with a client-side filter UI built from the category lines. Search over titles, All / Favourites (localStorage, shared with cards-video-carousel), a two-level product type dropdown (category, then subcategories), Clear All, and 9 cards at a time with a load-more button. Card DOM is built only when a card is first shown, so 200+ rows stay cheap."
+  },
+  "options": [
+    {
+      "class": "auto-load",
+      "label": "Load more on scroll"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for the full list of videos on a video hub page. Each row's 'Category | Subcategory' line drives the product type filter: the first part is the top level (Personal, Business, ...), the second the product type (Deposits, Payments, ...). A line without '|' is a category without subcategories.",
+    "pagesUsing": [
+      "/personal-banking/iplay"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards-video-carousel for a few featured videos, cards (cards-product, catalogue) for product cards with one level of filter chips. If the list grows past a few hundred rows, feed it from a spreadsheet or query-index instead of authoring rows.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/iplay"
+}

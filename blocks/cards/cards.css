@@ -1,27 +1,772 @@
-.cards > ul {
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
+/* Cards block — base + variants (cards-article, cards-feature) */
+
+/* ===== Base cards ===== */
+.cards > ul,
+.cards .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  gap: var(--gap-lg);
 }
 
-.cards > ul > li {
-  border: 1px solid #dadada;
+.cards > ul > li,
+.cards .prosemirror-editor ul > li {
+  border: 1px solid var(--border-color-light);
   background-color: var(--background-color);
 }
 
+/* Full-surface card link — covers entire card without affecting layout */
+.cards .cards-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards .cards-card-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
 .cards .cards-card-body {
-  margin: 16px;
+  margin: var(--gap-md);
 }
 
 .cards .cards-card-image {
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards > ul > li img,
+.cards .prosemirror-editor ul > li img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* ===== Cards Article variant ===== */
+.cards.cards-article > ul,
+.cards.cards-article .prosemirror-editor ul {
+  grid-template-columns: 1fr;
+  gap: var(--gap-md);
+}
+
+.cards.cards-article > ul > li,
+.cards.cards-article .prosemirror-editor ul > li {
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  background-color: var(--background-color);
+  transition: var(--card-hover-transition);
+}
+
+.cards.cards-article > ul > li:hover,
+.cards.cards-article .prosemirror-editor ul > li:hover {
+  background-color: var(--cream-color);
+  border-color: var(--border-color);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.cards.cards-article .cards-card-image {
+  overflow: hidden;
+  line-height: 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* handle img inside <p> (no <picture> wrapper) */
+.cards.cards-article .cards-card-image p {
+  margin: 0;
+  line-height: 0;
+}
+
+.cards.cards-article > ul > li img,
+.cards.cards-article .prosemirror-editor ul > li img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.cards.cards-article .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  padding: var(--gap-lg) var(--gap-md);
+  margin: 0;
+}
+
+/* tag pill — uses .tag-pill utility from styles.css */
+.cards.cards-article .cards-card-body .tag-pill {
+  width: fit-content;
+}
+
+/* secondary tag text — em wrapper (region: Americas, Europe) */
+.cards.cards-article .cards-card-body em {
+  font-style: normal;
+  color: var(--text-color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.cards.cards-article .cards-card-body h3,
+.cards.cards-article .cards-card-body h5 {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  letter-spacing: 0.7px;
+  line-height: 1.1;
+  color: var(--dark-color);
+}
+
+.cards.cards-article .cards-card-body h3 a,
+.cards.cards-article .cards-card-body h5 a {
+  color: var(--dark-color);
+  text-decoration: none;
+}
+
+.cards.cards-article .cards-card-body p:not(.tag-pill) {
+  color: var(--text-color-muted);
+  font-size: var(--body-font-size-s);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* "Read More" link */
+.cards.cards-article .cards-card-body > p:last-child a,
+.cards.cards-article .cards-card-body > .prosemirror-editor:last-child p a {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--text-link-letter-spacing);
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: var(--text-link-underline-offset);
+}
+
+/* dark section: glass card variant */
+.section.dark .cards.cards-article > ul > li,
+.section.dark .cards.cards-article .prosemirror-editor ul > li {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+.section.dark .cards.cards-article > ul > li h3,
+.section.dark .cards.cards-article .prosemirror-editor ul > li h3,
+.section.dark .cards.cards-article > ul > li h5,
+.section.dark .cards.cards-article .prosemirror-editor ul > li h5 {
+  color: var(--background-color);
+}
+
+.section.dark .cards.cards-article > ul > li p,
+.section.dark .cards.cards-article .prosemirror-editor ul > li p {
+  color: var(--text-on-dark-muted);
+}
+
+.section.dark .cards.cards-article > ul > li:hover,
+.section.dark .cards.cards-article .prosemirror-editor ul > li:hover {
+  background-color: var(--cream-color);
+  border-color: var(--border-color);
+}
+
+.section.dark .cards.cards-article > ul > li:hover h3,
+.section.dark .cards.cards-article .prosemirror-editor ul > li:hover h3,
+.section.dark .cards.cards-article > ul > li:hover h5,
+.section.dark .cards.cards-article .prosemirror-editor ul > li:hover h5,
+.section.dark .cards.cards-article > ul > li:hover p,
+.section.dark .cards.cards-article .prosemirror-editor ul > li:hover p {
+  color: var(--dark-color);
+}
+
+@media (width >= 768px) {
+  .cards.cards-article > ul,
+.cards.cards-article .prosemirror-editor ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Cards Feature variant (ICICI grey tiles) =====
+ * Looks, chosen from content by cards.js:
+ * - default: heading + description tile (source .max-benefits__item)
+ * - li.cards-card-linked: heading is a link, whole tile clickable + orange arrow
+ * - .cards-feature-cta: cards carry a CTA paragraph such as "DETAILS"
+ *   (source .common-slider__card)
+ */
+.cards.cards-feature > ul,
+.cards.cards-feature .prosemirror-editor ul {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cards.cards-feature > ul > li,
+.cards.cards-feature .prosemirror-editor ul > li {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--card-border-radius);
+  background-color: var(--light-color);
+}
+
+.cards.cards-feature > ul > li:hover,
+.cards.cards-feature .prosemirror-editor ul > li:hover {
+  background-color: var(--icici-orange-tint);
+}
+
+.cards.cards-feature > ul > li.cards-card-linked:hover,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked:hover {
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* decorative translucent squares, top right */
+.cards.cards-feature > ul > li::before,
+.cards.cards-feature .prosemirror-editor ul > li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: url('../../icons/card-decor-arrow-up.svg') 100% 0 / 100px 100px no-repeat;
+  pointer-events: none;
+}
+
+/* orange arrow on linked tiles */
+.cards.cards-feature > ul > li.cards-card-linked::after,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked::after {
+  content: '';
+  position: absolute;
+  top: 11.2px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background: url('../../icons/card-arrow-orange.svg') center / 24px 24px no-repeat;
+  pointer-events: none;
+}
+
+.cards.cards-feature .cards-card-link {
+  position: relative;
+  z-index: 1;
+}
+
+/* hide image area — text-only cards */
+.cards.cards-feature .cards-card-image {
+  display: none;
+}
+
+.cards.cards-feature .cards-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.cards.cards-feature .cards-card-body h2,
+.cards.cards-feature .cards-card-body h3,
+.cards.cards-feature .cards-card-body h4,
+.cards.cards-feature .cards-card-body h5 {
+  margin: 0;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+.cards.cards-feature .cards-card-body p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+/* inline links inside descriptions */
+.cards.cards-feature .cards-card-body p a:any-link {
+  color: var(--link-color);
+}
+
+/* offer cards in a split column (source .third-party-offers .card__list): one scrolling row */
+.split-column .cards.cards-feature.cards-feature-cta > ul,
+.split-column .cards.cards-feature.cards-feature-cta .prosemirror-editor ul {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.split-column .cards.cards-feature.cards-feature-cta > ul > li,
+.split-column .cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li {
+  flex: 0 0 240px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* --- CTA look (source .common-slider__card with DETAILS link) --- */
+.cards.cards-feature.cards-feature-cta > ul > li,
+.cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li {
+  min-height: 176px;
+  padding: 16px;
+}
+
+.cards.cards-feature.cards-feature-cta > ul > li:hover,
+.cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li:hover {
+  background-color: var(--light-color);
+}
+
+.cards.cards-feature.cards-feature-cta > ul > li::before,
+.cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li::before {
+  content: none;
+}
+
+.cards.cards-feature.cards-feature-cta .cards-card-body {
+  gap: 4px;
+}
+
+.cards.cards-feature.cards-feature-cta .cards-card-body h2,
+.cards.cards-feature.cards-feature-cta .cards-card-body h3,
+.cards.cards-feature.cards-feature-cta .cards-card-body h4,
+.cards.cards-feature.cards-feature-cta .cards-card-body h5 {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: normal;
+}
+
+.cards.cards-feature.cards-feature-cta .cards-card-body p {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.25px;
+}
+
+.cards.cards-feature.cards-feature-cta .cards-card-body p.cards-card-cta {
+  margin-top: 4px;
+}
+
+.cards.cards-feature .cards-card-body p.cards-card-cta a:any-link {
+  display: inline-flex;
+  gap: 8px;
+  padding: 8px 4px;
+  color: var(--icici-orange);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.25px;
+  text-decoration: none;
+}
+
+.cards.cards-feature .cards-card-body p.cards-card-cta a:hover {
+  color: var(--icici-orange-dark);
+  text-decoration: none;
+}
+
+/* tablet: source >= 691px */
+@media (width >= 600px) {
+  .cards.cards-feature > ul,
+.cards.cards-feature .prosemirror-editor ul {
+    gap: 24px;
+  }
+
+  .cards.cards-feature > ul > li,
+.cards.cards-feature .prosemirror-editor ul > li {
+    padding: 24px;
+  }
+
+  .cards.cards-feature > ul > li::before,
+.cards.cards-feature .prosemirror-editor ul > li::before {
+    width: 162px;
+    height: 135px;
+    background-size: 162px 135px;
+  }
+
+  .cards.cards-feature > ul > li.cards-card-linked::after,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked::after {
+    top: 25px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    background-size: 32px 32px;
+  }
+
+  .cards.cards-feature > ul > li.cards-card-linked .cards-card-body h2,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked .cards-card-body h2,
+.cards.cards-feature > ul > li.cards-card-linked .cards-card-body h3,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked .cards-card-body h3,
+.cards.cards-feature > ul > li.cards-card-linked .cards-card-body h4,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked .cards-card-body h4,
+.cards.cards-feature > ul > li.cards-card-linked .cards-card-body h5,
+.cards.cards-feature .prosemirror-editor ul > li.cards-card-linked .cards-card-body h5 {
+    max-width: 90%;
+  }
+
+  /* source cards are 376px wide; auto-fit lets 2-card sets fill the row */
+  .cards.cards-feature.cards-feature-cta > ul,
+.cards.cards-feature.cards-feature-cta .prosemirror-editor ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .cards.cards-feature.cards-feature-cta > ul > li,
+.cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li {
+    min-height: 196px;
+    padding: 24px;
+  }
+
+  .cards.cards-feature.cards-feature-cta .cards-card-body {
+    gap: 8px;
+  }
+
+  .cards.cards-feature.cards-feature-cta .cards-card-body h2,
+.cards.cards-feature.cards-feature-cta .cards-card-body h3,
+.cards.cards-feature.cards-feature-cta .cards-card-body h4,
+.cards.cards-feature.cards-feature-cta .cards-card-body h5 {
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: 0.25px;
+  }
+
+  .cards.cards-feature.cards-feature-cta .cards-card-body p {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+
+  .cards.cards-feature .cards-card-body p.cards-card-cta a:any-link {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+}
+
+/* desktop: source >= 1024px */
+@media (width >= 900px) {
+  .cards.cards-feature > ul,
+.cards.cards-feature .prosemirror-editor ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 40px;
+  }
+
+  .cards.cards-feature > ul > li,
+.cards.cards-feature .prosemirror-editor ul > li {
+    min-height: 134px;
+  }
+
+  .cards.cards-feature.cards-feature-cta > ul,
+.cards.cards-feature.cards-feature-cta .prosemirror-editor ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  /* offer row in a split column: three cards share the row, more scroll at 282px */
+  .split-column .cards.cards-feature.cards-feature-cta > ul,
+.split-column .cards.cards-feature.cards-feature-cta .prosemirror-editor ul {
+    gap: 24px;
+  }
+
+  .split-column .cards.cards-feature.cards-feature-cta > ul > li,
+.split-column .cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li {
+    flex: 1 0 0;
+  }
+
+  .split-column .cards.cards-feature.cards-feature-cta > ul:has(> li:nth-child(4)) > li,
+.split-column .cards.cards-feature.cards-feature-cta .prosemirror-editor ul:has(> li:nth-child(4)) > li {
+    flex: 0 0 282px;
+  }
+}
+
+/* --- CTA tiles in an uncarded section (source .financial-products, landing pages
+ * "What do you need today?"): white tiles with a soft shadow on the grey page, icon on top,
+ * CTA pinned to the bottom. A scrolling row on mobile and tablet, one row from 900px.
+ * Content-driven: cards-feature tiles with a CTA in a section without the "white" card style
+ * (product pages keep their grey tiles inside white sections).
+ */
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta > ul,
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .prosemirror-editor ul {
+  display: flex;
+  gap: 16px;
+  margin: -16px -16px 0;
+  padding: 16px 16px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta > ul > li,
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li {
+  display: flex;
+  flex: 0 0 221px;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 177px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--icici-white);
+  box-shadow: 0 1px 14px 0 rgb(0 0 0 / 20%);
+  scroll-snap-align: start;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta > ul > li:hover,
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li:hover {
+  background-color: var(--icici-white);
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-image {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0 0 16px;
+  line-height: 0;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-image img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-body {
+  flex: 1 1 auto;
+  gap: 0;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-body :is(h2, h3, h4, h5) {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: 0.05px;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-body p {
+  margin: 4px 0 0;
+  color: var(--icici-slate);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-body p.cards-card-cta {
+  margin: auto 0 6px;
+  padding-top: 16px;
+}
+
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-body p.cards-card-cta a:any-link {
+  display: inline;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+}
+
+/* source .financial-products .card__buttons a has no hover (product-page tiles keep theirs) */
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .cards-card-body p.cards-card-cta a:hover {
+  color: var(--icici-orange);
+}
+
+@media (width >= 900px) {
+  main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta > ul,
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .prosemirror-editor ul {
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta > ul > li,
+main > .section:not(.white, .split) .cards.cards-feature.cards-feature-cta .prosemirror-editor ul > li {
+    flex: 1 1 0;
+  }
+}
+
+/* --- Tiles in tabs without a white card (plain `tabs` sections, source nri-banking
+ * .NRI_tab_content): white tiles on the page background. A tile with an image is a media card
+ * (text left, image right); a tile with a tag pill is a blog card (purple tag); the other
+ * tiles get the orange arrow. A scrolling row on mobile and tablet; from 900px a grid with a
+ * wider first column (source 482 / 355 / 355).
+ */
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li {
+  display: flex;
+  flex: 0 0 295px;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 174px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--icici-white);
+  scroll-snap-align: start;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:hover,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:hover {
+  background-color: var(--icici-white);
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body:empty {
+  display: none;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body {
+  flex: 1 1 auto;
+  gap: 12px;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body :is(h2, h3, h4, h5) {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.25px;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body p {
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body p.cards-card-cta {
+  margin: auto 0 0;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body p.cards-card-cta a:any-link {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+  text-transform: uppercase;
+}
+
+/* arrow on plain tiles (source .card-arrow-orange) */
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:not(:has(.cards-card-image, .tag-pill))::after,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:not(:has(.cards-card-image, .tag-pill))::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 24px;
+  height: 24px;
+  background: url("../../icons/card-arrow-orange.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:not(:has(.cards-card-image, .tag-pill)) .cards-card-body :is(h2, h3, h4, h5),
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:not(:has(.cards-card-image, .tag-pill)) .cards-card-body :is(h2, h3, h4, h5) {
+  padding-right: 40px;
+}
+
+/* media card: text left, image right, full height */
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:has(.cards-card-image),
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:has(.cards-card-image) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  padding: 0;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:has(.cards-card-image) .cards-card-body,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:has(.cards-card-image) .cards-card-body {
+  padding: 16px 0 16px 16px;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-image {
+  display: block;
+  order: 2;
+  min-height: 0;
+  line-height: 0;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-image :is(picture, p) {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* blog tag (source .blog-card-banner) */
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body p.tag-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: rgb(154 60 225);
+  color: var(--icici-white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body p.tag-pill::before {
+  content: "\2605";
+  font-size: 12px;
+  line-height: 1;
+}
+
+@media (width >= 900px) {
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul {
+    display: grid;
+    grid-template-columns: minmax(0, 482fr) minmax(0, 355fr) minmax(0, 355fr);
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li {
+    min-height: 262px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:is(:has(.cards-card-image), :has(.tag-pill)),
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:is(:has(.cards-card-image), :has(.tag-pill)) {
+    border-radius: 16px;
+  }
+
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:has(.cards-card-image),
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:has(.cards-card-image) {
+    padding: 0;
+  }
+
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:has(.cards-card-image) .cards-card-body,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:has(.cards-card-image) .cards-card-body {
+    padding: 24px 0 24px 24px;
+  }
+
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .cards-card-body p {
+    font-size: 16px;
+    line-height: 22.4px;
+  }
+
+  main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta > ul > li:not(:has(.cards-card-image, .tag-pill))::after,
+main > .tabs-container:not(:has(> .section.white)) .cards.cards-feature-cta .prosemirror-editor ul > li:not(:has(.cards-card-image, .tag-pill))::after {
+    top: 24px;
+    right: 24px;
+    width: 32px;
+    height: 32px;
+  }
 }
