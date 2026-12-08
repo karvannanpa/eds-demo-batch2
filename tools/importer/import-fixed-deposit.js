@@ -11,6 +11,7 @@ import cardsCarouselParser from './parsers/cards-carousel.js';
 import tableRatesParser, { preprocess as tableRatesPreprocess } from './parsers/table-rates.js';
 import cleanupTransformer from './transformers/icici-cleanup.js';
 import sectionsTransformer from './transformers/icici-sections.js';
+import pageCorrectionsTransformer from './transformers/icici-page-corrections.js';
 
 const PAGE_TEMPLATE = {
   "name": "fixed-deposit",
@@ -212,7 +213,7 @@ const sectionTransformers = [sectionsTransformer];
 const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
-const correctionTransformers = [];
+const correctionTransformers = [pageCorrectionsTransformer];
 const transformers = [cleanupTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer

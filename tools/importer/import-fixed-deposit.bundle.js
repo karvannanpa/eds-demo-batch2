@@ -1942,6 +1942,47 @@ var CustomImportScript = (() => {
     }
   }
 
+  // tools/importer/transformers/icici-page-corrections.js
+  var CORRECTIONS = {
+    // '<page URL: origin and path, no trailing slash, query or hash>': [(main, document) => { ... }],
+    "https://www.icici.bank.in/find-atm-branch": [
+      // Unwrap the rural branch list .xlsx download link (preview rejects .xlsx links); keep its text.
+      (main, document2) => main.querySelectorAll('a[href$="rural-bc-list.xlsx"]').forEach((a) => a.replaceWith(document2.createTextNode(a.textContent)))
+    ]
+  };
+  var FRAGMENT_CORRECTIONS = {
+    // '<fragment document path, e.g. fragments/authors/jane-doe>': [(fragment, document) => { ... }],
+  };
+  var pageKey = (u) => {
+    try {
+      const { origin, pathname } = new URL(u);
+      return `${origin}${pathname.replace(/\/$/, "")}`;
+    } catch (e) {
+      return u;
+    }
+  };
+  var fragmentKey = (p) => String(p).replace(/\\/g, "/").replace(/\.plain\.html$/, "").split("/").reduce((parts, part) => {
+    if (part === "..") parts.pop();
+    else if (part && part !== ".") parts.push(part);
+    return parts;
+  }, []).join("/");
+  function applyCorrections(element, payload, pageCorrections, fragmentCorrections) {
+    const { document: document2, params } = payload || {};
+    if (!document2 || !params) return;
+    if (element === document2.body) {
+      if (!params.originalURL) return;
+      (pageCorrections[pageKey(params.originalURL)] || []).forEach((fix) => fix(element, document2));
+      return;
+    }
+    const fragment = (params.fragments || []).find((f) => f.element === element);
+    if (!fragment || typeof fragment.path !== "string") return;
+    (fragmentCorrections[fragmentKey(fragment.path)] || []).forEach((fix) => fix(element, document2));
+  }
+  function transform3(hookName, element, payload) {
+    if (hookName !== "afterTransform") return;
+    applyCorrections(element, payload, CORRECTIONS, FRAGMENT_CORRECTIONS);
+  }
+
   // tools/importer/import-fixed-deposit.js
   var PAGE_TEMPLATE = {
     "name": "fixed-deposit",
@@ -2135,7 +2176,7 @@ var CustomImportScript = (() => {
   var sectionTransformers = [transform2];
   var fragmentTransformers = [];
   var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
-  var correctionTransformers = [];
+  var correctionTransformers = [transform3];
   var transformers = [transform, ...lateTransformers, ...correctionTransformers];
   var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
   var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
@@ -2152,7 +2193,7 @@ var CustomImportScript = (() => {
   }
   function findBlocksOnPage(document2, template, url) {
     const pageBlocks = [];
-    const pageKey = (u) => {
+    const pageKey2 = (u) => {
       try {
         const { origin, pathname } = new URL(u);
         return `${origin}${pathname.replace(/\/$/, "")}`;
@@ -2160,7 +2201,7 @@ var CustomImportScript = (() => {
         return u;
       }
     };
-    const key = pageKey(url);
+    const key = pageKey2(url);
     const claim = (blockDef, selector) => {
       let matches = [];
       try {
@@ -2174,7 +2215,7 @@ var CustomImportScript = (() => {
       });
     };
     template.blocks.forEach((blockDef) => {
-      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey(u) === key);
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey2(u) === key);
       (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
     });
     template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));
