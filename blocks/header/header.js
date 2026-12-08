@@ -13,6 +13,29 @@ const nextId = (prefix) => {
 };
 
 /**
+ * Brings the nav authored in Document Authoring back to the structure this block reads:
+ * - DA wraps a list item's leading inline content (label link, text, icon) in a <p> when the
+ *   item also holds a nested list or quote; unwrap that leading <p>. Later <p>s inside an item
+ *   (e.g. megamenu "View all" links) are authored on purpose and kept.
+ * - DA turns images into <picture>; the block reads plain <img>, so keep only the <img>.
+ * Both are no-ops for nav markup that is already in this shape.
+ * @param {Document} doc
+ */
+function normalizeNav(doc) {
+  doc.querySelectorAll('picture').forEach((picture) => {
+    const img = picture.querySelector('img');
+    if (img) picture.replaceWith(img);
+  });
+  doc.querySelectorAll('li').forEach((li) => {
+    const first = [...li.childNodes]
+      .find((n) => n.nodeType !== Node.TEXT_NODE || n.textContent.trim());
+    if (first?.nodeType === Node.ELEMENT_NODE && first.tagName === 'P') {
+      first.replaceWith(...first.childNodes);
+    }
+  });
+}
+
+/**
  * Fetches the nav fragment. Metadata-independent dual fetch:
  * /content (local aem up) first, then the site root (DA / EDS production).
  * Parsed with DOMParser so no image starts loading before paths are resolved.
@@ -23,6 +46,7 @@ async function fetchNav() {
   if (!resp.ok) resp = await fetch('/nav.plain.html');
   if (!resp.ok) return null;
   const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
+  normalizeNav(doc);
   // image paths in the fragment are relative to the fragment, not to the page
   const base = new URL(resp.url, window.location.href);
   doc.querySelectorAll('img').forEach((img) => {
