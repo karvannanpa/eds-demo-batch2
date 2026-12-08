@@ -1,0 +1,179 @@
+/*
+ * Ticker (logos) - ICICI .best-for-v1 .marquee: continuous partner logo row.
+ * Mobile: bare 60x40 logos, 18px apart, about 155px/s (source 3s loop).
+ * >= 600px (source 691px): 152x138.6 ghost-white logo tiles, 16px apart,
+ * about 103px/s (source desktop speed). No edge fade in the source.
+ * Pause/play button in the card's bottom-right corner (source .marquee-controls).
+ * Pauses on hover/focus; static scrollable row when the visitor prefers reduced motion.
+ */
+
+.ticker-logos {
+  position: relative;
+}
+
+.ticker-logos .ticker-logos-viewport {
+  overflow: hidden;
+}
+
+.ticker-logos .ticker-logos-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-logos-scroll calc(var(--ticker-logos-count, 6) * 0.5s) linear infinite;
+}
+
+.ticker-logos.paused .ticker-logos-track,
+.ticker-logos .ticker-logos-viewport:hover .ticker-logos-track,
+.ticker-logos .ticker-logos-viewport:focus-within .ticker-logos-track {
+  animation-play-state: paused;
+}
+
+.ticker-logos .ticker-logos-list {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0 18px 0 0;
+  list-style: none;
+}
+
+.ticker-logos .ticker-logos-item {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.ticker-logos .ticker-logos-item img {
+  display: block;
+  width: 60px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* pause / play control */
+.ticker-logos .ticker-logos-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 52px;
+  border-radius: 32px 0 9px;
+  background: rgb(240 120 46 / 14%);
+  backdrop-filter: blur(32px);
+}
+
+/* inside a white card: sit in the card corner, as in the source */
+main .section.white .ticker-logos .ticker-logos-controls {
+  right: calc(-1 * var(--section-card-padding));
+  bottom: calc(-1 * var(--section-card-padding));
+  border-bottom-right-radius: var(--section-card-radius);
+}
+
+.ticker-logos .ticker-logos-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 2.5px solid var(--icici-slate);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ticker-logos .ticker-logos-toggle:focus-visible {
+  outline: 2px solid var(--icici-slate);
+  outline-offset: 2px;
+}
+
+.ticker-logos .ticker-logos-icon-pause {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 14px;
+}
+
+.ticker-logos .ticker-logos-icon-pause::before,
+.ticker-logos .ticker-logos-icon-pause::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background-color: var(--icici-slate);
+}
+
+.ticker-logos .ticker-logos-icon-pause::before {
+  left: 2px;
+}
+
+.ticker-logos .ticker-logos-icon-pause::after {
+  left: 7px;
+}
+
+.ticker-logos .ticker-logos-icon-play {
+  display: block;
+  box-sizing: content-box;
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--icici-slate);
+}
+
+@keyframes ticker-logos-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (width >= 600px) {
+  .ticker-logos .ticker-logos-track {
+    animation-duration: calc(var(--ticker-logos-count, 6) * 1.63s);
+  }
+
+  .ticker-logos .ticker-logos-list {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .ticker-logos .ticker-logos-item {
+    box-sizing: border-box;
+    width: 152px;
+    height: 138.6px;
+    padding: 20px;
+    border-radius: 9px;
+    background-color: #f9fafb;
+  }
+
+  .ticker-logos .ticker-logos-item img {
+    width: 112px;
+    height: 98px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-logos .ticker-logos-viewport {
+    overflow-x: auto;
+  }
+
+  .ticker-logos .ticker-logos-track {
+    animation: none;
+  }
+
+  .ticker-logos .ticker-logos-list[aria-hidden="true"],
+  .ticker-logos .ticker-logos-controls {
+    display: none;
+  }
+}

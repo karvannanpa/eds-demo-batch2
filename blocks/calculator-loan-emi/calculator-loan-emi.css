@@ -1,0 +1,1052 @@
+/* stylelint-disable no-descending-specificity */
+
+/*
+ * Calculator (loan EMI) - ICICI look: pill tabs, slider rows (label | slider | value box),
+ * orange results panel with white CTA. Same approach as calculator-edu-loan.
+ * Values from the source .home-loan-calculator-widget computed styles
+ * (mobile < 600px, desktop >= 600px / >= 900px).
+ */
+
+.calculator-loan-emi {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-header > * {
+  margin: 0;
+}
+
+/* --- Tabs (source .tab_list_calc .tab-trigger) --- */
+.calculator-loan-emi .calculator-loan-emi-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.calculator-loan-emi .calculator-loan-emi-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.calculator-loan-emi .calculator-loan-emi-tab:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+}
+
+.calculator-loan-emi .calculator-loan-emi-tab[aria-selected="true"] {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.calculator-loan-emi .calculator-loan-emi-tab:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 1px;
+}
+
+/* --- Panel --- */
+.calculator-loan-emi .calculator-loan-emi-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel[hidden] {
+  display: none;
+}
+
+/* Panel heading (source .cmp__heading p) */
+.calculator-loan-emi .calculator-loan-emi-panel-heading {
+  margin: 0 0 16px;
+  color: var(--icici-ink);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 400;
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-letter-spacing-xl);
+}
+
+.calculator-loan-emi .calculator-loan-emi-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* --- Inputs (source .tab__container .range__slider) --- */
+.calculator-loan-emi .calculator-loan-emi-form {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  min-width: 0;
+}
+
+/* Mobile: label on top, slider + value box below, min/max under the slider */
+.calculator-loan-emi .calculator-loan-emi-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px;
+  align-items: end;
+  column-gap: 12px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-controls {
+  display: contents;
+}
+
+.calculator-loan-emi .calculator-loan-emi-label {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  color: var(--icici-ink);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+/* Value box (source .range__slider-value) */
+.calculator-loan-emi .calculator-loan-emi-number {
+  grid-column: 2;
+  grid-row: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 26px;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-number:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 0;
+}
+
+/* Slider track + thumb (source .range__slider_range__input) */
+.calculator-loan-emi .calculator-loan-emi-range {
+  grid-column: 1;
+  grid-row: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 8px;
+  margin: 12px 0;
+  border-radius: 24px;
+  background:
+    var(--calculator-loan-emi-dots, none),
+    linear-gradient(
+      to right,
+      var(--icici-orange-vivid) var(--calculator-loan-emi-fill, 0%),
+      #f1f2f3 var(--calculator-loan-emi-fill, 0%)
+    );
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.calculator-loan-emi .calculator-loan-emi-range::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--icici-orange-vivid);
+  border-radius: 50%;
+  background: var(--icici-white);
+  transition: 0.2s ease-in-out;
+  appearance: none;
+}
+
+.calculator-loan-emi .calculator-loan-emi-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--icici-orange-vivid);
+  border-radius: 50%;
+  background: var(--icici-white);
+  transition: 0.2s ease-in-out;
+}
+
+.calculator-loan-emi .calculator-loan-emi-range::-moz-range-track {
+  background: transparent;
+}
+
+/* Thumb hover / focus / drag: 3px orange halo (source .range__slider_range__input:hover / :focus) */
+.calculator-loan-emi .calculator-loan-emi-range:hover::-webkit-slider-thumb,
+.calculator-loan-emi .calculator-loan-emi-range:focus::-webkit-slider-thumb,
+.calculator-loan-emi .calculator-loan-emi-range:active::-webkit-slider-thumb {
+  outline: 3px solid rgb(235 139 26 / 20%);
+}
+
+.calculator-loan-emi .calculator-loan-emi-range:hover::-moz-range-thumb,
+.calculator-loan-emi .calculator-loan-emi-range:focus::-moz-range-thumb,
+.calculator-loan-emi .calculator-loan-emi-range:active::-moz-range-thumb {
+  outline: 3px solid rgb(235 139 26 / 20%);
+}
+
+/* Locked slider (authored min = max): full track, no thumb */
+.calculator-loan-emi .calculator-loan-emi-field-locked .calculator-loan-emi-range {
+  cursor: default;
+  pointer-events: none;
+}
+
+.calculator-loan-emi .calculator-loan-emi-field-locked .calculator-loan-emi-range::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-field-locked .calculator-loan-emi-range::-moz-range-thumb {
+  opacity: 0;
+}
+
+/*
+ * Tick labels under the track (source .line-container .point): the label 2px below the track at
+ * the thumb centre for that value (the 2.5px dot is part of the track background,
+ * --calculator-loan-emi-dots); clicking one sets the slider.
+ * The row starts at the bottom edge of the track (minus the range's bottom margin).
+ */
+.calculator-loan-emi .calculator-loan-emi-ticks {
+  position: relative;
+  grid-column: 1;
+  grid-row: 3;
+  align-self: start;
+  height: 16px;
+  margin-top: -12px;
+  color: var(--icici-ink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13.5px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-tick {
+  position: absolute;
+  top: 0;
+  left: calc(8px + (100% - 16px) * var(--calculator-loan-emi-tick, 0));
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* mobile: the last tick at 96% so its label stays inside the track (source .point:last-child) */
+.calculator-loan-emi .calculator-loan-emi-tick:last-child {
+  left: calc(8px + (100% - 16px) * 0.96);
+}
+
+
+.calculator-loan-emi .calculator-loan-emi-tick-label {
+  position: absolute;
+  top: 2px;
+  left: -6px;
+  white-space: nowrap;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-tick-label {
+  left: -14px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-field-locked .calculator-loan-emi-ticks {
+  visibility: hidden;
+}
+
+/* Amount in words under the value box (source #rangesliderval-span::after) */
+.calculator-loan-emi .calculator-loan-emi-words {
+  grid-column: 2;
+  grid-row: 3;
+  place-self: start end;
+  width: max-content;
+  margin: 4px 0 0;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* --- Results (source .banner) --- */
+.calculator-loan-emi .calculator-loan-emi-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 24px;
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.calculator-loan-emi .calculator-loan-emi-result-primary .calculator-loan-emi-result-label {
+  margin: 0 0 8px;
+  color: var(--icici-white-smoke);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-result-primary .calculator-loan-emi-result-value {
+  margin: 0;
+  color: var(--icici-white);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 31.2px;
+  letter-spacing: normal;
+}
+
+.calculator-loan-emi .calculator-loan-emi-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-result-list .calculator-loan-emi-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25em;
+  color: var(--icici-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-result-list dt::after {
+  content: ":";
+}
+
+.calculator-loan-emi .calculator-loan-emi-result-list dd {
+  margin: 0;
+}
+
+/* CTA pinned to the bottom of the panel (source .banner .button) */
+.calculator-loan-emi .calculator-loan-emi-cta {
+  display: flex;
+  flex-grow: 1;
+  align-items: flex-end;
+  margin: 57px 0 0;
+}
+
+main .calculator-loan-emi .calculator-loan-emi-cta a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--icici-white);
+  color: var(--icici-ink);
+  font-family: var(--button-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .calculator-loan-emi .calculator-loan-emi-cta a.button:hover {
+  background-color: var(--icici-grey-light);
+  color: var(--icici-ink);
+}
+
+main .calculator-loan-emi .calculator-loan-emi-cta a.button:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 0;
+}
+
+/* --- Disclaimer (source .disclaimer-text) --- */
+.calculator-loan-emi .calculator-loan-emi-disclaimer {
+  display: flex;
+  flex-direction: column;
+  gap: 16.8px;
+  margin-top: 24px;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-disclaimer p {
+  margin: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-disclaimer strong {
+  font-weight: 700;
+}
+
+.calculator-loan-emi .calculator-loan-emi-disclaimer a:any-link {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .calculator-loan-emi {
+    gap: 24px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-tab {
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+    letter-spacing: 0.25px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-heading {
+    max-width: 432px;
+    margin-bottom: 32px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-form {
+    gap: 33px;
+  }
+
+  /* Slider row: label | slider | value box */
+  .calculator-loan-emi .calculator-loan-emi-field {
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 346px) 112px;
+    column-gap: 40px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-label {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 8px;
+    font-size: var(--body-font-size-s);
+    font-weight: 700;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-range {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-number {
+    grid-column: 3;
+    grid-row: 1;
+    height: 32px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+    letter-spacing: 0.25px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-ticks {
+    grid-column: 2;
+    grid-row: 2;
+    height: 19px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16.8px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-tick:last-child {
+    left: calc(8px + (100% - 16px) * var(--calculator-loan-emi-tick, 1));
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-tick-label {
+    left: -6px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-words {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .calculator-loan-emi[data-type="personal-loan"] .calculator-loan-emi-words {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16.8px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-results {
+    padding: 24px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-result-primary .calculator-loan-emi-result-label {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+    letter-spacing: 0.25px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-result-primary .calculator-loan-emi-result-value {
+    font-size: 40px;
+    line-height: 56px;
+    letter-spacing: -2px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-result-list .calculator-loan-emi-result {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0.25px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-cta {
+    margin-top: 73px;
+  }
+
+  main .calculator-loan-emi .calculator-loan-emi-cta a.button:any-link {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}
+
+/* Desktop: heading + inputs on the left, results panel spanning both on the right */
+@media (width >= 900px) {
+  .calculator-loan-emi .calculator-loan-emi-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 685fr) minmax(0, 443fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 32px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-body {
+    display: contents;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-form {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-results {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-disclaimer {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+/*
+ * Loan-type tabs ("Tab | Personal" with Rate / Tenure presets / Notes rows), source
+ * .home-page-loan-calculator-v2 (homepage) and .home-page-loan-calculator (nri-banking):
+ * wrapping icon tabs, stacked inputs, tenure preset pills, and an orange results panel
+ * holding the rate (editable), EMI, total interest, disclaimer, notes and two CTAs.
+ * Applies only to .calculator-loan-emi-quick / .calculator-loan-emi-panel-quick, so the
+ * EMI / Eligibility calculators (home-loan, personal-loan) keep their look.
+ */
+.calculator-loan-emi.calculator-loan-emi-quick {
+  gap: 16px;
+}
+
+.calculator-loan-emi-quick .calculator-loan-emi-tabs {
+  flex-wrap: wrap;
+  gap: 12px;
+  overflow: visible;
+}
+
+.calculator-loan-emi-quick .calculator-loan-emi-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+}
+
+.calculator-loan-emi .calculator-loan-emi-tab-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.calculator-loan-emi .calculator-loan-emi-tab:has(.calculator-loan-emi-tab-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/*
+ * Source swaps the tab icon: the hover asset is the same slate icon (no visible change), the
+ * :active / selected asset is white. With one authored icon, the white one is a filter.
+ */
+.calculator-loan-emi .calculator-loan-emi-tab[aria-selected="true"] .calculator-loan-emi-tab-icon,
+.calculator-loan-emi .calculator-loan-emi-tab:active .calculator-loan-emi-tab-icon {
+  filter: brightness(0) invert(1);
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-form {
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Mobile field: label | value box on one row, slider + min/max below (source .range__slider) */
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-field:not(.calculator-loan-emi-presets) {
+  grid-template-columns: minmax(0, 1fr) 103px;
+  align-items: center;
+  row-gap: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-label {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-number {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-range {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  height: 6px;
+  margin: 18px 0 12px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-ticks {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin-top: -12px;
+}
+
+/* personal-loan calculator (source .car-emi-calculator): smaller words on mobile */
+.calculator-loan-emi[data-type="personal-loan"] .calculator-loan-emi-words {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+/* EMI / Eligibility: the value box keeps an 8px bottom margin; words sit 4px under the box */
+.calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-words {
+  margin-top: -4px;
+}
+
+/* words straight under the value box, the slider below them (source homepage widget) */
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-words {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Tenure presets (source .get__loan--duration-button) */
+.calculator-loan-emi .calculator-loan-emi-presets {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-presets > legend {
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6.4px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset {
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* "Custom" preset: calendar icon (source .custom-btn) */
+.calculator-loan-emi .calculator-loan-emi-preset-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset-toggle::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("../../icons/calendar.svg") center / contain no-repeat;
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset[aria-pressed="true"] {
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset:focus-visible {
+  outline: 1px solid var(--icici-charcoal);
+  outline-offset: 1px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset-custom {
+  margin-top: 4px;
+}
+
+/* Preset labels: short below 600px ("5Y", "12M"), full from 600px ("5 Years") as on the source */
+.calculator-loan-emi .calculator-loan-emi-preset-long {
+  display: none;
+}
+
+/*
+ * Tenure presets in an EMI / Eligibility calculator (home-loan, personal-loan; source
+ * .get__loan--duration): "Duration" over the pills on mobile, label left and pills right-aligned
+ * under the value boxes from 600px. Unselected pills use the slate text colour there.
+ */
+.calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-preset-list {
+  gap: 8px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-preset:not(.calculator-loan-emi-preset-toggle, [aria-pressed="true"]) {
+  color: var(--icici-slate);
+}
+
+.calculator-loan-emi .calculator-loan-emi-preset-custom[hidden] {
+  display: none;
+}
+
+/* Results panel (source .banner / .banner__text-wrap) */
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-results {
+  gap: 0;
+  border-radius: 16px;
+}
+
+/* the EMI value stands alone (no label), and only the total interest is listed */
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-primary .calculator-loan-emi-result-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-payable {
+  display: none;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-primary {
+  margin-top: 8px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-list {
+  margin-top: 8px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-list .calculator-loan-emi-result {
+  color: var(--icici-white-smoke);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.25px;
+}
+
+/* Rate line: "Interest rate @ [10.25] %" */
+.calculator-loan-emi .calculator-loan-emi-rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--icici-white-smoke);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-rate-input {
+  box-sizing: border-box;
+  width: 5ch; /* set to the value length in JS */
+  min-width: 2ch;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+/* pencil after the rate: it can be edited (source .text__input-text-edit) */
+.calculator-loan-emi .calculator-loan-emi-rate::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: currentcolor;
+  mask: url("../../icons/edit-pencil.svg") center / contain no-repeat;
+}
+
+.calculator-loan-emi .calculator-loan-emi-rate-input:focus-visible {
+  outline: 1px solid var(--icici-white);
+  outline-offset: 1px;
+}
+
+/* Disclaimer under the totals (source .banner__text-sub-text-disclaimer) */
+.calculator-loan-emi .calculator-loan-emi-results .calculator-loan-emi-disclaimer {
+  display: block;
+  margin: 2px 0 0;
+  color: var(--icici-white-smoke);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.25px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-results .calculator-loan-emi-disclaimer > * {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* Feature notes (source .banner__text-foreclosure) */
+.calculator-loan-emi .calculator-loan-emi-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--icici-white-smoke);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+}
+
+/* Two CTAs side by side: first dark orange (Details), second white (Apply now) */
+.calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-cta {
+  margin-top: 24px;
+}
+
+.calculator-loan-emi .calculator-loan-emi-cta-multi {
+  gap: 8px;
+}
+
+main .calculator-loan-emi .calculator-loan-emi-cta-multi a.button:any-link {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 19.6px;
+  white-space: nowrap;
+}
+
+main .calculator-loan-emi .calculator-loan-emi-cta-multi a.button:first-child:not(:only-child) {
+  flex: 0 0 auto;
+  min-width: 87px;
+  padding: 14px 12px;
+  border: 0;
+  background-color: #ca5a12;
+  color: var(--icici-white);
+}
+
+main .calculator-loan-emi .calculator-loan-emi-cta-multi a.button:first-child:not(:only-child):hover {
+  background-color: var(--icici-orange-darker);
+  color: var(--icici-white);
+}
+
+@media (width >= 600px) {
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-form {
+    gap: 32px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-preset-long {
+    display: inline;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-preset-short {
+    display: none;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-presets {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* floated: a normal flex item next to the pills (not the fieldset's rendered legend) */
+  .calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-presets > legend {
+    float: left;
+    margin: 0 16px 0 0;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-preset-list {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel:not(.calculator-loan-emi-panel-quick) .calculator-loan-emi-preset-custom {
+    flex: 1 0 100%;
+    margin-top: 24px;
+  }
+
+  /* label on top, slider | value box below (source v2 .range__slider) */
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-field:not(.calculator-loan-emi-presets) {
+    grid-template-columns: minmax(0, 1fr) 118px;
+    column-gap: 12px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-label {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 8px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-range {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 11px 0;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-number {
+    grid-column: 2;
+    grid-row: 2;
+    height: 28px;
+    padding: 4px 8px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-ticks {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: -11px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-words {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 8px;
+  }
+
+  .calculator-loan-emi-quick .calculator-loan-emi-tab-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-preset {
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+    letter-spacing: 0.25px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-results {
+    padding: 24px;
+    border-radius: 13px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-rate {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-primary {
+    margin-top: 16px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-panel-quick .calculator-loan-emi-result-list .calculator-loan-emi-result {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-results .calculator-loan-emi-disclaimer {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16.8px;
+  }
+
+  .calculator-loan-emi .calculator-loan-emi-notes {
+    margin-top: 24px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+}
+
+/* Desktop: title, tabs and inputs on the left; results panel beside them, full height */
+@media (width >= 900px) {
+  .calculator-loan-emi.calculator-loan-emi-quick {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 16px 24px;
+  }
+
+  .calculator-loan-emi-quick > .calculator-loan-emi-header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .calculator-loan-emi-quick > .calculator-loan-emi-tabs {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .calculator-loan-emi-quick > .calculator-loan-emi-panel-quick:not([hidden]),
+  .calculator-loan-emi-quick .calculator-loan-emi-panel-quick .calculator-loan-emi-body {
+    display: contents;
+  }
+
+  .calculator-loan-emi-quick .calculator-loan-emi-panel-quick .calculator-loan-emi-form {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .calculator-loan-emi-quick .calculator-loan-emi-panel-quick .calculator-loan-emi-results {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+
+  /* no title or tabs: the inputs start at the top */
+  .calculator-loan-emi-quick:not(:has(> .calculator-loan-emi-header, > .calculator-loan-emi-tabs)) .calculator-loan-emi-form {
+    grid-row: 1 / 4;
+  }
+}

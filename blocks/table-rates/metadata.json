@@ -1,0 +1,23 @@
+{
+  "variantName": "table-rates",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Authorable rate / notice table (FD interest rates by amount slab, premature-withdrawal penalties, important notices with PDF links)",
+    "description": "White card with a 1px #cdcfd0 border and 24px (32px desktop) radius that scrolls horizontally on small screens; light-grey #f5f5f5 header row(s), 16px bold, 1px row dividers. Grouped (multi-row header) rate tables are centred with column dividers and bold rates; bold row headers (Tenure) sit on a light-grey column. Tabs option: small pill tabs above the table (active orange with white text, inactive light grey), one table per amount slab."
+  },
+  "contentPattern": {
+    "structure": "all rows optional, in order: 'Caption | <text>' (caption of the table it is in; before the first Tab row it is the default caption of every tab); 'Tab | <label>' rows start a tab whose following rows form its own table (scripts/block-tabs.js; a Tab row with an empty label is dropped with its rows; rows before the first Tab row render as a table above the tabs); then per table: the first row is a header row, the following rows are header rows too while every non-empty cell is bold; then data rows (links, bold and <br> kept; a fully bold data cell becomes a row header). Merged header cells: an empty header cell joins the header cell directly above it when that cell spans one column (rowspan), otherwise the non-empty header cell to its left (colspan); a leading empty cell with nothing to join stays an empty corner cell. Explicit colspan/rowspan (or data-colspan/data-rowspan) cell attributes are honoured as well",
+    "description": "Standard table: header row(s) then data rows; extra header rows marked by bold cells; merged header cells via empty cells (colspan/rowspan); optional Tab | label rows split the rows into tabbed tables with a pill tab bar."
+  },
+  "options": [
+    {
+      "class": "tabs",
+      "label": "Tabs (Tab | label rows)"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": "Use for any tabular data: rate cards, charges, penalties, notice lists with document links. Use Tab rows when one table is switched by amount slab / category buttons on the source (one tab per button). Headings and notes above the table stay default content.",
+  "reuseGuidance": "Use faq-list for accordion lists of documents, cards (cards-stats) for a few headline figures, and calculator-fd for interactive rate calculation.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates"
+}

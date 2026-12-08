@@ -1,0 +1,18 @@
+{
+  "variantName": "hero-photo",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Top-of-page hero with a full-bleed background photo, white headline and CTA over it, an optional search box and an optional row of icon quick-link chips",
+    "description": "Full-bleed lifestyle photo (640px mobile, 600px tablet, 720px desktop) with a soft fade into the page background at the bottom; white H1 (24/40/52px, bold) and optional text top-left; orange pill CTA; white rounded search input with magnifier; quick-link chips: on mobile white icon tiles above white labels in one row, from 600px white gradient chips with icon + dark label. The photo belongs to the block, so the section is never coloured."
+  },
+  "contentPattern": {
+    "structure": "rows in any order: image row (picture or img inside p); content row (H1, optional text paragraphs, CTA links: bold = primary, italic = secondary); optional quick-links row (one cell, one paragraph per link: icon image followed by the link); optional search row \"Search | <url> | <placeholder>\" (url as link or text; the first empty query parameter, e.g. /search?query=, names the search field, default q)",
+    "description": "Top-of-page banner with a full-bleed background photo, headline and CTA plus a quick-link row. Same image + content rows as hero-split, plus the optional quick-links and search rows. Search renders as a plain GET form to the authored URL; without a Search row there is no search box."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Landing-page heroes (home, business-banking, nri-banking) with a photo background. Source selector div.hero-banner-v5.",
+  "reuseGuidance": "Use hero-split for a solid colour band with a cut-out image beside the text. Do not put the hero-photo section in a coloured section style. The source voice-search mic and rotating search placeholder are not modelled.",
+  "sourceUrl": "https://www.icici.bank.in/"
+}

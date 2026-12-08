@@ -1,0 +1,105 @@
+/*
+ * Cards (stats): centred row of statistics (large value + small label), no tiles or links.
+ * Values from source .trust-and-key__statistics (icici.bank.in), computed at 390/768/1100/1440.
+ * Source breakpoints 691 / 1024 / 1254px map to 600 / 900 / 1200px.
+ */
+
+.cards-stats .cards-stats-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.cards-stats .cards-stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.cards-stats .cards-stats-value,
+.cards-stats .cards-stats-label {
+  margin: 0;
+}
+
+.cards-stats .cards-stats-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icici-ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 31.2px;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.cards-stats .cards-stats-value picture {
+  display: contents;
+}
+
+.cards-stats .cards-stats-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  object-fit: contain;
+}
+
+.cards-stats .cards-stats-label {
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+}
+
+@media (width >= 600px) {
+  .cards-stats .cards-stats-list {
+    padding: 0 40px;
+  }
+
+  /* source tablet: fixed-width items, two per row */
+  .cards-stats .cards-stats-item {
+    min-width: 221px;
+  }
+
+  .cards-stats .cards-stats-value {
+    font-size: 40px;
+    line-height: 56px;
+    letter-spacing: -2px;
+  }
+
+  .cards-stats .cards-stats-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cards-stats .cards-stats-label {
+    font-size: 16px;
+    line-height: 22.4px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-stats .cards-stats-list {
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+  }
+
+  .cards-stats .cards-stats-item {
+    min-width: 0;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-stats .cards-stats-list {
+    gap: 29px 68px;
+  }
+}

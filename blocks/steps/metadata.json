@@ -1,0 +1,18 @@
+{
+  "variantName": "steps",
+  "baseBlock": "steps",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Numbered how-to stepper (How to apply, Steps to use) with an optional image and CTA, optionally split into tabs",
+    "description": "Vertical timeline: 18px orange dots joined by a 2px line, orange above the active step and grey below; the active step (the one crossing the middle of the viewport) has a white inner ring and bold text. 16px text, 24px gaps. Optional small pill tabs above (active orange with white text, inactive light grey). Optional image beside the steps on desktop and a dark CTA button below."
+  },
+  "contentPattern": {
+    "structure": "all rows optional, in order: 'Tab | <label>' rows start a tab (the following rows belong to it; a Tab row with an empty label is dropped with its rows); one row per step, one cell with the step text (links, bold and <br> kept); an image row (image only) and a CTA row (link only), in the tab they belong to. Rows before the first Tab row are shared and render below the tabs. Without Tab rows the block renders a single stepper",
+    "description": "Sequential steps with a timeline; the heading stays default content above the block. Same 'Tab | label' convention as calculator-loan-emi and cards-checklist (shared helper scripts/block-tabs.js)."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for 'How to apply', 'How to open', 'Steps to use' lists of 3 to 8 steps. Use Tab rows for a small in-card tab widget (Website / iMobile App). When the source tabs are page-level (section tabs), author one steps block per tab section without Tab rows.",
+  "reuseGuidance": "Use a plain ordered list (default content) when no timeline look is wanted; use cards (cards-checklist) for unordered check items.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card"
+}

@@ -1,0 +1,421 @@
+/* stylelint-disable no-descending-specificity -- option sections override base tile rules */
+
+/*
+ * Cards (redirect) - ICICI .redirections .redirection: full-surface link tiles with a
+ * title, optional subtitle and an arrow.
+ * Default: dark tile (.redirection__dark): charcoal gradient, white title, orange arrow
+ * at the bottom right, soft shadow image at the bottom.
+ * Option "orange" (.redirection__orange): orange tile, white title and arrow at the top
+ * right; with a subtitle it uses the source "medium" layout (right-aligned subtitle).
+ * Source breakpoints 691 / 1024 / 1254px map to 600 / 900 / 1200px.
+ */
+
+/* grid: the list (and its tiles) stretch when the block is stretched (side-by-side tiles) */
+.cards-redirect {
+  display: grid;
+}
+
+.cards-redirect .cards-redirect-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-redirect .cards-redirect-card {
+  min-width: 0;
+}
+
+/* --- tile (default = dark) --- */
+.cards-redirect .cards-redirect-tile {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 10px 10px 56px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #373737 0.04%, #121212 99.96%);
+  color: var(--icici-white);
+  text-decoration: none;
+}
+
+/* decorative shadow image at the bottom (source .dark-shadow / ::before) */
+.cards-redirect .cards-redirect-tile::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 55px;
+  background: url('/icons/cards-redirect-dark-shadow-mob.png') no-repeat;
+  pointer-events: none;
+}
+
+.cards-redirect .cards-redirect-link:focus-visible {
+  outline: 2px solid var(--icici-slate);
+  outline-offset: 1px;
+}
+
+/* title and subtitle lay out directly in the tile (source has no body wrapper) */
+.cards-redirect .cards-redirect-body {
+  display: contents;
+}
+
+.cards-redirect .cards-redirect-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 32px 0 0;
+  color: inherit;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 52px;
+  letter-spacing: 0.25px;
+}
+
+.cards-redirect .cards-redirect-title strong {
+  font-weight: inherit;
+}
+
+.cards-redirect .cards-redirect-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: inherit;
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+}
+
+.cards-redirect .cards-redirect-arrow {
+  position: absolute;
+  right: 10px;
+  bottom: 16px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  background-color: var(--icici-orange);
+  mask: url('/icons/card-arrow-orange.svg') center / contain no-repeat;
+}
+
+/* --- orange option (.redirection__orange) --- */
+.cards-redirect.orange .cards-redirect-tile {
+  display: block;
+  padding: 16px;
+  background: var(--icici-orange-vivid);
+}
+
+.cards-redirect.orange .cards-redirect-tile::before {
+  height: 188px;
+  border-radius: 16px;
+  background-image: url('/icons/cards-redirect-orange-shadow-mob.svg');
+}
+
+.cards-redirect.orange .cards-redirect-title {
+  margin-right: 44px;
+}
+
+.cards-redirect.orange .cards-redirect-arrow {
+  top: 16px;
+  right: 16px;
+  bottom: auto;
+  background-color: var(--icici-white);
+}
+
+/* orange tile with a subtitle = source .redirection__orange--medium */
+.cards-redirect.orange .cards-redirect-tile:has(.cards-redirect-text) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cards-redirect.orange .cards-redirect-tile:has(.cards-redirect-text) .cards-redirect-title {
+  margin-right: 40px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.25px;
+}
+
+.cards-redirect.orange .cards-redirect-text {
+  align-self: flex-end;
+  width: 100%;
+  max-width: 220px;
+  text-align: right;
+}
+
+@media (width >= 600px) {
+  .cards-redirect .cards-redirect-tile {
+    gap: 32px;
+    padding: 24px 32px 152px;
+    border-radius: 32px;
+  }
+
+  .cards-redirect .cards-redirect-tile::before {
+    height: 120px;
+    border-bottom-left-radius: 32px;
+    background-image: url('/icons/cards-redirect-dark-shadow.png');
+  }
+
+  .cards-redirect .cards-redirect-title {
+    margin-right: 65px;
+    font-size: 60px;
+    line-height: 72px;
+    letter-spacing: -2px;
+  }
+
+  .cards-redirect .cards-redirect-text {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0.25px;
+  }
+
+  .cards-redirect .cards-redirect-arrow {
+    width: 96px;
+    height: 96px;
+  }
+
+  .cards-redirect.orange .cards-redirect-tile {
+    padding: 24px;
+    background: var(--icici-orange);
+  }
+
+  .cards-redirect.orange .cards-redirect-tile::before {
+    height: 178px;
+    border-radius: 32px;
+    background-image: url('/icons/cards-redirect-orange-shadow-tab.svg');
+  }
+
+  .cards-redirect.orange .cards-redirect-title {
+    margin-right: 80px;
+  }
+
+  .cards-redirect.orange .cards-redirect-arrow {
+    width: 80px;
+    height: 80px;
+  }
+
+  .cards-redirect.orange .cards-redirect-tile:has(.cards-redirect-text) {
+    gap: 32px;
+  }
+
+  .cards-redirect.orange .cards-redirect-tile:has(.cards-redirect-text) .cards-redirect-title {
+    margin-right: 80px;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 72px;
+    letter-spacing: -2px;
+  }
+
+  .cards-redirect.orange .cards-redirect-text {
+    max-width: 362px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-redirect .cards-redirect-list {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .cards-redirect .cards-redirect-link:hover {
+    box-shadow: var(--card-hover-shadow);
+  }
+
+  .cards-redirect.orange .cards-redirect-tile {
+    padding: 32px;
+  }
+
+  .cards-redirect.orange .cards-redirect-tile::before {
+    height: 261px;
+    background-image: url('/icons/cards-redirect-orange-shadow-ipad.svg');
+  }
+
+  .cards-redirect.orange .cards-redirect-title {
+    margin-right: 144px;
+  }
+
+  .cards-redirect.orange .cards-redirect-text {
+    max-width: 620px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-redirect.orange .cards-redirect-tile::before {
+    height: 244px;
+    background-image: url('/icons/cards-redirect-orange-shadow-desk.svg');
+  }
+
+  .cards-redirect.orange .cards-redirect-tile:has(.cards-redirect-text) {
+    gap: 36px;
+  }
+
+  .cards-redirect.orange .cards-redirect-text {
+    max-width: 884px;
+  }
+}
+
+/*
+ * --- dark option: contact tile (.redirection__dark--help, "Need Help? Contact Us") ---
+ * Not one tile link: title, then contact items (label + link). Text links stack in the main
+ * column, CTA links (authored bold) sit in the aside column, aligned to the bottom.
+ */
+.cards-redirect.dark .cards-redirect-contact {
+  display: block;
+  padding: 16px;
+}
+
+/* no shadow image on mobile / tablet (source .dark-shadow.hide-mobile-tab-xs) */
+.cards-redirect.dark .cards-redirect-contact::before {
+  content: none;
+}
+
+.cards-redirect.dark .cards-redirect-contact .cards-redirect-title {
+  margin: 0 48px 24px 0;
+  font-size: 48px;
+  line-height: 57.6px;
+}
+
+.cards-redirect .cards-redirect-contacts,
+.cards-redirect .cards-redirect-contacts-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cards-redirect .cards-redirect-contact-item > p {
+  margin: 0;
+}
+
+.cards-redirect .cards-redirect-contact-item > .cards-redirect-contact-label {
+  margin: 0 0 8px;
+  color: var(--icici-grey-light);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+}
+
+.cards-redirect .cards-redirect-contact-link:any-link {
+  color: var(--icici-white);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cards-redirect .cards-redirect-contact-link:hover {
+  text-decoration: underline;
+}
+
+/* CTA (source .button-cta.text-regular on dark): translucent white pill with a thin arrow */
+.cards-redirect .cards-redirect-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background-color: rgb(255 255 255 / 15%);
+  color: var(--icici-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-decoration: none;
+}
+
+.cards-redirect .cards-redirect-cta::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: url('/icons/cards-redirect-thin-arrow.svg') center / contain no-repeat;
+}
+
+.cards-redirect .cards-redirect-cta:hover {
+  background-color: rgb(255 255 255 / 25%);
+}
+
+.cards-redirect .cards-redirect-cta:focus-visible,
+.cards-redirect .cards-redirect-contact-link:focus-visible {
+  outline: 2px solid var(--icici-white);
+  outline-offset: 2px;
+}
+
+@media (width >= 600px) {
+  .cards-redirect.dark .cards-redirect-contact {
+    padding: 32px;
+  }
+
+  .cards-redirect.dark .cards-redirect-contact .cards-redirect-title {
+    margin: 0 70px 64px 0;
+    font-size: 60px;
+    line-height: 72px;
+    letter-spacing: -2px;
+  }
+
+  .cards-redirect.dark .cards-redirect-contacts {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .cards-redirect .cards-redirect-contacts-aside {
+    align-self: flex-end;
+  }
+
+  .cards-redirect .cards-redirect-contact-item > .cards-redirect-contact-label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+    letter-spacing: 0.25px;
+  }
+
+  .cards-redirect .cards-redirect-contact-link:any-link {
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: 0.25px;
+  }
+
+  .cards-redirect .cards-redirect-cta:any-link {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+  }
+}
+
+@media (width >= 900px) {
+  /* shadow image at the bottom left (source .dark-shadow: dark-shadow-big.png) */
+  .cards-redirect.dark .cards-redirect-contact::before {
+    content: '';
+    height: 142px;
+    border-bottom-left-radius: 32px;
+    background: url('/icons/cards-redirect-help-shadow.png') left bottom no-repeat;
+  }
+
+  .cards-redirect.dark .cards-redirect-contact .cards-redirect-title {
+    margin-bottom: 0;
+  }
+
+  .cards-redirect.dark .cards-redirect-contacts {
+    justify-content: flex-end;
+    gap: 80px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-redirect.dark .cards-redirect-contacts {
+    margin-right: 145px;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Row of centred statistics (big value + small label) without tiles, images or links",
+    "description": "Centred stats: dark value (24px mobile, 32px tablet, 40px desktop, semi-bold) with an optional small icon after it (e.g. rating star), grey bold label below (12/14/16px). 2 x 2 grid on mobile, one row from 900px."
+  },
+  "contentPattern": {
+    "structure": "one row per stat: one cell with the value paragraph (bold allowed, optional icon image) followed by the label paragraph; or two cells value | label",
+    "description": "Repeating value + label items side by side; stat values are not headings. Heading, description and the data disclaimer stay default content in the same section (section style center)."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Trust markers (source div.trust-marker .trust-and-key__statistics): 7,655+ Branches Across India, 20,49,874 Cr Total Deposits, 18,31,580 Cr Loan and Advances, 4.6 (star) App rating.",
+  "reuseGuidance": "Use for figures only. For tiles with icons and links use cards-feature; for checklists use cards-checklist.",
+  "sourceUrl": "https://www.icici.bank.in/"
+}

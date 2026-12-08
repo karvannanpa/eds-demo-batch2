@@ -1,0 +1,152 @@
+/*
+ * FAQ List — ICICI accordion (source: .faqs-widgets .faq-section)
+ * Question rows with a chevron, light-grey open state, 12px gap between rows,
+ * fixed-height scroll area with a thin custom scrollbar.
+ * Mobile first; source breakpoints 691px / 1024px / 1254px map to 600px / 900px / 1200px.
+ */
+
+.faq-list {
+  --faq-question-color: var(--icici-ink);
+  --faq-answer-color: var(--icici-slate);
+  --faq-link-color: var(--icici-orange);
+  --faq-active-bg: #f9fafb; /* source --ghost-white */
+  --faq-scroll-track: var(--icici-grey-surface);
+  --faq-scroll-thumb: #c8d1da; /* source --metallic-grey */
+  --faq-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Cpath fill='%23333638' d='M13.233 7.742 10 10.975 6.767 7.742a.83.83 0 1 0-1.175 1.175l3.825 3.825a.83.83 0 0 0 1.175 0l3.825-3.825a.83.83 0 0 0 0-1.175.85.85 0 0 0-1.184 0'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 342px; /* source CSS says 748px, but its script sizes the list to 342px on mobile */
+  overflow: auto;
+  padding: 6px;
+  font-family: var(--body-font-family);
+}
+
+/* beats the global "last child: margin-bottom 0" rule */
+main .section .faq-list.block {
+  margin: -6px;
+}
+
+.faq-list::-webkit-scrollbar {
+  width: 6px;
+  border-radius: 18px;
+  background-color: var(--faq-scroll-track);
+}
+
+.faq-list::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: var(--faq-scroll-thumb);
+}
+
+/* --- item --- */
+.faq-list details {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.faq-list details[open] {
+  border-radius: 8px;
+  background-color: var(--faq-active-bg);
+}
+
+/* --- question row --- */
+.faq-list details summary {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--faq-question-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+.faq-list details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list details summary:hover {
+  background-color: var(--faq-active-bg);
+}
+
+.faq-list details summary p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* expand icon: chevron, flipped when open */
+.faq-list details summary::after {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  background: var(--faq-chevron) 50% center no-repeat;
+}
+
+.faq-list details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* --- answer --- */
+.faq-list details .faq-list-item-body {
+  padding: 16px;
+  color: var(--faq-answer-color);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+}
+
+.faq-list details .faq-list-item-body:has(p, ul, ol) {
+  padding-bottom: 0;
+}
+
+.faq-list details .faq-list-item-body :is(p, ul, ol) {
+  margin: 0 0 16px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.faq-list details .faq-list-item-body :is(ul, ol) {
+  list-style-position: inside;
+  padding: 0;
+}
+
+.faq-list details .faq-list-item-body a:any-link {
+  color: var(--faq-link-color);
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .faq-list details[open] {
+    border-radius: 12px;
+  }
+
+  .faq-list details summary {
+    padding: 16px;
+  }
+}
+
+@media (width >= 900px) {
+  .faq-list {
+    max-height: 403px;
+    padding-right: 32px;
+  }
+}
+
+@media (width >= 1200px) {
+  .faq-list {
+    max-height: 374px;
+  }
+}

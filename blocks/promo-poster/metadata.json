@@ -1,0 +1,26 @@
+{
+  "variantName": "promo-poster",
+  "baseBlock": "promo",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "App download or brand statement poster with a large gradient-text heading, optional text, QR code and app store badges",
+    "description": "Centred, about 850px wide, no background. Heading 96px regular (48px mobile) in radial-gradient text (#F36421 to #FFD6C3, background-clip: text). On desktop the 160px QR code sits beside the heading and the store badges are hidden; on mobile and tablet the badges show instead of the QR code. The text-only version is the heading plus one line of grey text."
+  },
+  "contentPattern": {
+    "structure": "row 1: heading cell (h2, <br> kept); row 2 (optional): text paragraph; row 3 (optional): QR code image (unlinked) | store badge links (each an <a> wrapping its badge image, e.g. Apple App Store, Google Play)",
+    "description": "Single promotional statement; unlinked image = QR code, linked images = store badges. Images may be bare <img> inside <p>."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for 'Download the Pockets App now' style app promos and short brand statements ('Transparent & Secure Banking'). Give badge images alt text naming the store.",
+    "pagesUsing": [
+      "/index",
+      "/customer-care"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use hero-split for a promo with a large image and CTA buttons; use default content for a plain heading.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/prepaid-card/pockets"
+}

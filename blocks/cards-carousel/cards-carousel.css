@@ -1,0 +1,165 @@
+/* Cards (carousel) — blog cards in a peeking slider with prev/next arrows.
+ * Values from https://www.icici.bank.in/campus-power .blogs-and-videos .tab__content-carousel
+ * (mobile < 900px, desktop >= 900px; source breakpoint 1024px).
+ */
+
+.cards-carousel {
+  position: relative;
+  padding: 0 0 6px;
+}
+
+.cards-carousel .cards-carousel-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-carousel .cards-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* source slide 283px in a 358px column: the next card peeks in */
+.cards-carousel .cards-carousel-card {
+  flex: 0 0 calc(100% - 75px);
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-carousel .cards-carousel-card-image {
+  line-height: 0;
+}
+
+.cards-carousel .cards-carousel-card-image img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* source shows title + CTA for the active card only (shared content area) */
+.cards-carousel .cards-carousel-card-body {
+  margin-top: 24px;
+}
+
+.cards-carousel .cards-carousel-card[aria-hidden='true'] .cards-carousel-card-body {
+  display: none;
+}
+
+.cards-carousel .cards-carousel-card-body h3 {
+  margin: 0;
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+/* "2 mins Read | ..." meta line is hidden on the source */
+.cards-carousel .cards-carousel-card-body p:not(:has(a)) {
+  display: none;
+}
+
+.cards-carousel .cards-carousel-card-body p:has(a) {
+  display: flex;
+  margin: 8px 0 0;
+}
+
+/* READ NOW: source .button-cta--small.button-cta--primary text CTA */
+.cards-carousel .cards-carousel-card-body p a:any-link {
+  display: flex;
+  padding: 8px 4px;
+  border-radius: var(--border-radius-sm);
+  color: var(--icici-orange);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: var(--button-letter-spacing);
+  text-decoration: none;
+}
+
+.cards-carousel .cards-carousel-card-body p a:any-link:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-orange-dark);
+}
+
+/* arrows are desktop-only on the source (swipe on mobile) */
+.cards-carousel .cards-carousel-nav {
+  display: none;
+}
+
+.cards-carousel .cards-carousel-prev,
+.cards-carousel .cards-carousel-next {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 3.33px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cards-carousel .cards-carousel-prev::after,
+.cards-carousel .cards-carousel-next::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('/icons/carousel-arrow.svg') center / contain no-repeat;
+}
+
+.cards-carousel .cards-carousel-prev::after {
+  transform: rotate(180deg);
+}
+
+/* disabled icon points left: no rotation for prev, flipped for next */
+.cards-carousel .cards-carousel-prev:disabled::after,
+.cards-carousel .cards-carousel-next:disabled::after {
+  background-image: url('/icons/carousel-arrow-disabled.svg');
+}
+
+.cards-carousel .cards-carousel-prev:disabled::after {
+  transform: none;
+}
+
+.cards-carousel .cards-carousel-next:disabled::after {
+  transform: rotate(180deg);
+}
+
+.cards-carousel .cards-carousel-prev:disabled,
+.cards-carousel .cards-carousel-next:disabled {
+  cursor: default;
+}
+
+@media (width >= 900px) {
+  /* source slide 304px in a 392px column */
+  .cards-carousel .cards-carousel-card {
+    flex-basis: calc(100% - 88px);
+  }
+
+  .cards-carousel .cards-carousel-card-image img {
+    height: 186px;
+  }
+
+  .cards-carousel .cards-carousel-card-body p a:any-link {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .cards-carousel .cards-carousel-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 62px;
+  }
+}

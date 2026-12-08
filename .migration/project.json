@@ -1,0 +1,9 @@
+{
+  "sites": {
+    "eds-demo-batch2": {
+      "previewOrg": "karvannanpa",
+      "previewSite": "eds-demo-batch2",
+      "contentHostUrl": "https://content.da.live/karvannanpa/eds-demo-batch2/"
+    }
+  }
+}

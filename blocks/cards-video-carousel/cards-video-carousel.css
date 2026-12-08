@@ -1,0 +1,247 @@
+/* Cards (video carousel): full-width video slides, thumbnail left and text right,
+ * with Previous / Pause / Next below.
+ * Values from https://www.icici.bank.in/personal-banking/iplay .blog-video-article-carousel
+ * (source: stacked below 691px and 691-1023px, side by side from 1024px;
+ * mapped to 600px / 900px).
+ */
+
+.cards-video-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-video-carousel .cards-video-carousel-track {
+  order: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-video-carousel .cards-video-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-video-carousel .cards-video-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--section-card-radius);
+  background-color: var(--icici-white);
+}
+
+.cards-video-carousel .cards-video-carousel-image {
+  position: relative;
+  line-height: 0;
+}
+
+/* dimmed thumbnail with a centred play icon (source .image::after) */
+.cards-video-carousel .cards-video-carousel-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 40%) url('/icons/video-play.svg') center / 32px no-repeat;
+  pointer-events: none;
+}
+
+.cards-video-carousel .cards-video-carousel-image a {
+  display: block;
+}
+
+.cards-video-carousel .cards-video-carousel-image img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.cards-video-carousel .cards-video-carousel-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 120px;
+  padding: 16px;
+}
+
+/* category pill (source .detail-category) */
+.cards-video-carousel .cards-video-carousel-category {
+  margin: 0;
+  padding: 2px 8px 2px 24px;
+  border-radius: 4px;
+  background: var(--icici-grey-band) url('/icons/video-category.svg') 8px center / 12px no-repeat;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16.8px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+}
+
+.cards-video-carousel .cards-video-carousel-title {
+  margin: 0;
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+.cards-video-carousel .cards-video-carousel-title a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-video-carousel .cards-video-carousel-title a:any-link:hover {
+  color: var(--icici-orange);
+}
+
+.cards-video-carousel .cards-video-carousel-text {
+  margin: 0;
+  color: var(--icici-slate);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-line-height);
+}
+
+/* source .info row: pinned to the bottom of the text panel */
+.cards-video-carousel .cards-video-carousel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* heart: saves the video in localStorage (source .icon__list--favorite) */
+.cards-video-carousel .cards-video-carousel-favourite {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: url('/icons/video-heart.svg') center / 20px no-repeat;
+  cursor: pointer;
+}
+
+.cards-video-carousel .cards-video-carousel-favourite[aria-pressed='true'] {
+  background-image: url('/icons/video-heart-filled.svg');
+}
+
+/* --- controls (source .swipe-button-prev / -pause / -next) --- */
+.cards-video-carousel .cards-video-carousel-nav {
+  order: 2;
+  display: flex;
+  gap: 4px;
+  padding-top: 16px;
+}
+
+.cards-video-carousel .cards-video-carousel-nav button {
+  box-sizing: content-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 3.33px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.cards-video-carousel .cards-video-carousel-nav button::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('/icons/carousel-arrow.svg') center / contain no-repeat;
+}
+
+.cards-video-carousel .cards-video-carousel-prev::after {
+  transform: rotate(180deg);
+}
+
+.cards-video-carousel .cards-video-carousel-nav .cards-video-carousel-toggle::after {
+  background-image: url('/icons/carousel-pause.svg');
+}
+
+.cards-video-carousel .cards-video-carousel-nav .cards-video-carousel-toggle-paused::after {
+  background-image: url('/icons/carousel-play.svg');
+}
+
+.cards-video-carousel .cards-video-carousel-nav button:hover::after {
+  opacity: 0.8;
+}
+
+.cards-video-carousel .cards-video-carousel-nav button:focus-visible,
+.cards-video-carousel .cards-video-carousel-favourite:focus-visible {
+  outline: 2px solid var(--icici-charcoal);
+  outline-offset: 2px;
+}
+
+/* tablet: source >= 691px (still stacked) */
+@media (width >= 600px) {
+  .cards-video-carousel .cards-video-carousel-image img {
+    height: 199px;
+  }
+
+  .cards-video-carousel .cards-video-carousel-body {
+    min-height: 148px;
+    padding: 32px;
+  }
+
+  .cards-video-carousel .cards-video-carousel-category {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+  }
+
+  .cards-video-carousel .cards-video-carousel-favourite {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background-size: 24px;
+  }
+
+  .cards-video-carousel .cards-video-carousel-nav button {
+    width: 33.33px;
+    height: 33.33px;
+  }
+}
+
+/* desktop: source >= 1024px, thumbnail left + 703px text panel, 246px tall */
+@media (width >= 900px) {
+  .cards-video-carousel .cards-video-carousel-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 703px);
+    min-height: 246px;
+  }
+
+  .cards-video-carousel .cards-video-carousel-image,
+  .cards-video-carousel .cards-video-carousel-image a,
+  .cards-video-carousel .cards-video-carousel-image picture {
+    height: 100%;
+  }
+
+  .cards-video-carousel .cards-video-carousel-image img {
+    height: 100%;
+    min-height: 246px;
+  }
+
+  .cards-video-carousel .cards-video-carousel-body {
+    min-height: 182px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-video-carousel .cards-video-carousel-track {
+    scroll-behavior: auto;
+  }
+}

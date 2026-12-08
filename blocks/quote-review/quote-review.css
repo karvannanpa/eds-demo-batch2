@@ -1,0 +1,142 @@
+/*
+ * Quote (review) — customer review cards (source: .reviews-widget .common-slider).
+ * Mobile: horizontal scroll-snap row of 256px cards bleeding to the viewport edge.
+ * Desktop: three equal cards in a row.
+ */
+
+.quote-review {
+  --quote-review-bleed: calc(var(--section-card-padding) + var(--section-gutter));
+
+  display: flex;
+  gap: 16px;
+  margin: 0 calc(-1 * var(--quote-review-bleed));
+  padding: 0 var(--quote-review-bleed) 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--quote-review-bleed);
+  scrollbar-width: none;
+}
+
+.quote-review::-webkit-scrollbar {
+  display: none;
+}
+
+.quote-review .quote-review-item {
+  flex: 0 0 256px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--card-border-radius);
+  background-color: #f9fafb;
+  scroll-snap-align: start;
+}
+
+.quote-review .quote-review-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* initial-letter avatar: 40px circle, tone cycles per card like the source */
+.quote-review .quote-review-avatar {
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgb(250 202 173 / 30%);
+  color: #db5e10;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22.4px;
+  letter-spacing: 0.25px;
+}
+
+.quote-review .quote-review-item:nth-child(3n + 2) .quote-review-avatar {
+  background-color: rgb(207 202 175 / 30%);
+  color: #00502e;
+}
+
+.quote-review .quote-review-item:nth-child(3n) .quote-review-avatar {
+  background-color: rgb(226 240 234 / 30%);
+}
+
+.quote-review .quote-review-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-letter-spacing-l);
+}
+
+.quote-review .quote-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -2px 0 0 auto;
+  color: var(--heading-color);
+  font-size: 14px;
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+  white-space: nowrap;
+}
+
+.quote-review .quote-review-star {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url('../../icons/review-star.svg') center / 20px 20px no-repeat;
+}
+
+.quote-review .quote-review-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-style: normal;
+}
+
+.quote-review .quote-review-quote,
+.quote-review .quote-review-quote p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+@media (width >= 600px) {
+  .quote-review .quote-review-item {
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .quote-review .quote-review-rating {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+@media (width >= 900px) {
+  .quote-review {
+    gap: 32px;
+
+    /* source slider sits 40px below the heading; the wrapper adds 32px (padding avoids margin collapse) */
+    margin: 0 0 0 3px;
+    padding: 8px 0 0;
+    overflow: visible;
+  }
+
+  .quote-review .quote-review-item {
+    flex: 0 1 364px;
+    min-width: 0;
+  }
+}

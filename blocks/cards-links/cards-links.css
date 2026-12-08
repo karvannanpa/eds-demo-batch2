@@ -1,0 +1,85 @@
+/* Cards (links): grid of grey link pills with a trailing arrow (source .entry-points .grid) */
+
+.cards-links .cards-links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cards-links .cards-links-item {
+  border-radius: 12px;
+}
+
+.cards-links .cards-links-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 10px 8px 10px 12px;
+  border-radius: 12px;
+  background-color: var(--icici-grey-surface);
+  color: var(--icici-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.cards-links a.cards-links-link:hover {
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-tab-hover-text);
+  text-decoration: none;
+}
+
+.cards-links .cards-links-item:has(a.cards-links-link:hover) {
+  box-shadow: 0 2px 8px 0 rgb(0 0 0 / 10%);
+}
+
+.cards-links .cards-links-label {
+  min-width: 0;
+}
+
+/* Source icon right-arrow.svg (20x20, fill #404d63), drawn as a mask */
+.cards-links .cards-links-arrow {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  background-color: #404d63;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M11.87 4.944a.83.83 0 0 0 0 1.178l3.294 3.294H2.33a.83.83 0 1 0 0 1.662h12.834l-3.294 3.294a.836.836 0 0 0 0 1.178.836.836 0 0 0 1.179 0l4.714-4.714a.836.836 0 0 0 0-1.178l-4.715-4.714a.836.836 0 0 0-1.178 0'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+
+@media (width >= 600px) {
+  .cards-links .cards-links-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .cards-links .cards-links-link {
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+    letter-spacing: 0.25px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-links .cards-links-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* narrow split column (5 of 12 spans or less): two per row at every width
+ * (source .entry-points in a col-5 card, landing pages) */
+main > .section.split:is(.cols-4-8, .cols-5-7) > .split-main .cards-links .cards-links-list,
+main > .section.split:is(.cols-7-5, .cols-8-4) > .split-aside .cards-links .cards-links-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

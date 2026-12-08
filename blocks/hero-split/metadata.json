@@ -1,0 +1,18 @@
+{
+  "variantName": "hero-split",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Top-of-page hero on a solid colour band: text and CTAs on the left, a cut-out image beside it on the right (not a background)",
+    "description": "Solid orange (#ef6f1f) band with rounded bottom corners; text left (white), cut-out photo of two graduates right. The photo is not a background, so the section is colored."
+  },
+  "contentPattern": {
+    "structure": "row 1: image (picture or img inside p, optional); row 2: content cell with optional breadcrumb link paragraph before the H1, H1, description, feature line using \"|\" separators, CTA links (bold = primary, italic = secondary)",
+    "description": "Top-of-page hero with headline, CTAs and a prominent side image; image sits beside the text (split layout), not as a full-bleed background. Solid-colour band with text left and cut-out image right; the project base hero is a full-bleed image overlay and hero (article) is a blog header, both under 80% similar."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for page-top heroes where the image sits beside the text on a coloured band.",
+  "reuseGuidance": "Use the base hero for full-bleed background-image heroes and hero (article) for blog headers. Band colour comes from section metadata.",
+  "sourceUrl": "https://www.icici.bank.in/campus-power"
+}

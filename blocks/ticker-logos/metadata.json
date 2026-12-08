@@ -1,0 +1,18 @@
+{
+  "variantName": "ticker-logos",
+  "baseBlock": "ticker",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Partner logo marquee that scrolls continuously",
+    "description": "Auto-scrolling row of partner logos (Yatra, EaseMyTrip, Myntra, USPA, ...) under the Best-for checklist; 112x98 logos on desktop, 60x40 on mobile. Pauses on hover or keyboard focus; with prefers-reduced-motion the row is static and scrollable."
+  },
+  "contentPattern": {
+    "structure": "one logo image per row or per cell (several images in one cell also work); a logo may be wrapped in a link",
+    "description": "Repeating logo list; the block duplicates the list for the seamless loop and marks the copy aria-hidden. Author one copy of each logo only."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for partner or brand logo strips. Give every logo alt text with the brand name (the source logos have empty alt).",
+  "reuseGuidance": "Use ticker for scrolling text tags; use cards for logos that need captions.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/prepaid-card/pockets"
+}

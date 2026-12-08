@@ -1,0 +1,18 @@
+{
+  "variantName": "calculator-edu-loan",
+  "baseBlock": "calculator",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Working education loan EMI and Section 80E tax-benefit calculator; inputs and results are built and computed in the browser",
+    "description": "White card; left: collapsible input groups (Course Details with country/institute selects and duration toggles, Loan Details, Tax Benefit); right: orange results panel (Monthly EMI, Total Interest, Total Payable, Tax Rebate, Effective ROI) with white APPLY FOR EDUCATION LOAN button; disclaimer with 'view more' below."
+  },
+  "contentPattern": {
+    "structure": "all rows optional, any order: heading row (calculator title); calculator key row (e.g. \"education-loan\"); input rows \"Loan Amount | default | min | max | step\", \"Interest Rate | ...\", \"Loan Tenure | ...\", \"Tax Slab | ...\" (values are numbers, commas allowed); optional group label rows \"Loan Details\" / \"Tax Benefit\"; results labels row (one cell, one paragraph per label: Monthly EMI, Total Interest, Total Payable, Tax Rebate, Effective Loan ROI); CTA row (link only); disclaimer row (remaining text, links allowed); optional \"currency | INR\" and \"locale | en-IN\" rows; optional '<input label> ticks | 1L | 10L | 1Cr' rows (slider tick labels, derived from min / max when absent) and 'Amount in words | no' (shown by default)",
+    "description": "Interactive component (form inputs and computed results) cannot be authored as default content; no inventory block fits, so a new custom 'calculator' block holding labels, CTA link and disclaimer as authorable rows. New interactive calculator block; the variant names the education-loan EMI/tax-benefit flavour since other template pages (home loan, personal loan, FD) carry different calculators."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for the education-loan EMI calculator. EMI = P*r*(1+r)^n/((1+r)^n-1) with r the monthly rate and n the months. Tax rebate = interest paid in the first 8 years (Section 80E) x tax slab; Effective ROI = rate x (interest - rebate) / interest. Missing rows fall back to defaults: amount 10,00,000 (50,000 to 1,00,00,000), rate 9.5% (6 to 16), tenure 10 years (1 to 15), tax slab 30% (0 to 30, step 5).",
+  "reuseGuidance": "Specific to education loans. Other loan calculators (home, personal, FD) on the site need their own calculator-* variant. Course Details (country, institute, course duration) from the source is not modelled; it does not affect the EMI.",
+  "sourceUrl": "https://www.icici.bank.in/campus-power"
+}

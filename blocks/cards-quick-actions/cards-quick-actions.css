@@ -1,0 +1,237 @@
+/*
+ * Cards (quick actions): light pink rounded card holding the primary action (orange pill)
+ * and a row of round peach icon actions.
+ * Values from source .getsupport .get__support (icici.bank.in), computed at 390 / 768 / 1440.
+ * Source breakpoints 691px / 1254px map to 600px / 1200px.
+ * Mobile + tablet: pill on its own full-width line above the icon row.
+ * Desktop: pill and icon actions share one non-wrapping row.
+ */
+
+.cards-quick-actions {
+  --cards-quick-actions-pill-radius: 12px;
+
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #fdf4f4;
+  box-shadow: var(--section-card-shadow);
+}
+
+.cards-quick-actions .cards-quick-actions-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-quick-actions .cards-quick-actions-item {
+  flex: 0 0 auto;
+  width: 71px;
+  min-width: 0;
+}
+
+/* --- regular action: round icon above centred label --- */
+.cards-quick-actions .cards-quick-actions-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--icici-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cards-quick-actions .cards-quick-actions-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border-radius: 57px;
+  background-color: var(--icici-orange-tint);
+}
+
+.cards-quick-actions .cards-quick-actions-icon img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 3.333px;
+  object-fit: contain;
+}
+
+.cards-quick-actions a.cards-quick-actions-link:hover {
+  border-radius: 12px;
+  background-color: var(--icici-orange-tint);
+  color: var(--icici-orange);
+  text-decoration: none;
+}
+
+.cards-quick-actions a.cards-quick-actions-link:focus-visible {
+  outline: 2px solid var(--icici-charcoal);
+  outline-offset: -2px;
+  text-decoration: underline;
+}
+
+/* --- primary action: orange pill, icon beside white label --- */
+.cards-quick-actions .cards-quick-actions-item-primary {
+  display: flex;
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.cards-quick-actions .cards-quick-actions-item-primary .cards-quick-actions-link {
+  flex: 1 1 auto;
+  flex-direction: row;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--cards-quick-actions-pill-radius);
+  background-color: var(--icici-orange);
+  color: var(--icici-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+
+.cards-quick-actions .cards-quick-actions-item-primary a.cards-quick-actions-link:hover {
+  /* the pill keeps its radius on hover (source .get__support-complaint) */
+  border-radius: var(--cards-quick-actions-pill-radius);
+  background-color: var(--icici-orange-dark);
+  color: var(--icici-white);
+}
+
+.cards-quick-actions .cards-quick-actions-item-primary a.cards-quick-actions-link:focus-visible {
+  outline-offset: 2px;
+}
+
+.cards-quick-actions .cards-quick-actions-item-primary .cards-quick-actions-icon {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.cards-quick-actions .cards-quick-actions-item-primary .cards-quick-actions-icon img {
+  padding: 0;
+}
+
+/* tablet: source >= 691px */
+@media (width >= 600px) {
+  .cards-quick-actions {
+    --cards-quick-actions-pill-radius: 16px;
+
+    border-radius: 32px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-list {
+    gap: 24px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-item {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .cards-quick-actions .cards-quick-actions-link {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+    letter-spacing: 0.25px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-icon {
+    width: 64px;
+    height: 64px;
+    padding: 16px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-icon img {
+    padding: 5.333px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-item-primary .cards-quick-actions-link {
+    padding: 12px 8px 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19.6px;
+    letter-spacing: 0.25px;
+  }
+
+  /* pill keeps its own full-width line */
+  .cards-quick-actions .cards-quick-actions-item-primary {
+    flex: 0 0 100%;
+  }
+
+  .cards-quick-actions .cards-quick-actions-item-primary .cards-quick-actions-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* desktop: source >= 1254px, one non-wrapping row */
+@media (width >= 1200px) {
+  .cards-quick-actions {
+    --cards-quick-actions-pill-radius: 24px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-list {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-item {
+    flex: 0 1 268px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-link {
+    flex-direction: row;
+    padding: 4px;
+    text-align: left;
+  }
+
+  .cards-quick-actions .cards-quick-actions-icon {
+    width: 72px;
+    height: 72px;
+    padding: 18px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-icon img {
+    padding: 6px;
+  }
+
+  .cards-quick-actions .cards-quick-actions-item-primary {
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: auto;
+  }
+
+  .cards-quick-actions .cards-quick-actions-item-primary .cards-quick-actions-link {
+    width: 152px;
+    gap: 8px;
+    padding: 8px 16px;
+  }
+}
+
+/* hover: soft glow on the round icon (not on the pill's bare icon) */
+.cards-quick-actions a.cards-quick-actions-link:hover .cards-quick-actions-icon {
+  box-shadow: 0 1px 14.8px 0 rgb(143 143 143 / 25%);
+}
+
+.cards-quick-actions .cards-quick-actions-item-primary a.cards-quick-actions-link:hover .cards-quick-actions-icon {
+  box-shadow: none;
+}

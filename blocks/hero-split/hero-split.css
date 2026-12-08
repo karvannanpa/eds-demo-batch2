@@ -1,0 +1,253 @@
+/*
+ * Hero (split): text column + cut-out image on a coloured band.
+ * Band colour, text colour and CTA colours come from the section style (e.g. .section.orange).
+ * Values from source .hero-widget (icici.bank.in); source breakpoints 691/1024/1254px
+ * mapped to 600/900/1200px.
+ */
+
+.hero-split {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- text column --- */
+
+.hero-split .hero-split-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+
+/* no breadcrumb authored: keep the source breadcrumb row's space above the heading */
+.hero-split .hero-split-content:not(:has(.hero-split-breadcrumb)) {
+  padding-top: 73px;
+}
+
+.hero-split h1,
+.hero-split p {
+  margin: 0;
+}
+
+.hero-split .hero-split-breadcrumb {
+  padding: 12px 0 32px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+}
+
+.hero-split .hero-split-breadcrumb a:any-link {
+  padding: 4px;
+  text-decoration: none;
+}
+
+.hero-split h1 {
+  padding: 4px 0 12px;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 52px;
+  letter-spacing: 0.25px;
+}
+
+/* --- description (collapsed behind "Know more") --- */
+
+.hero-split .hero-split-description p {
+  padding-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19.6px;
+  letter-spacing: 0.25px;
+}
+
+/* --- feature line: "A | B | C  Know more" --- */
+
+.hero-split .hero-split-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-split .hero-split-feature {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.25px;
+}
+
+.hero-split .hero-split-feature::after {
+  content: '';
+  display: inline-block;
+  position: relative;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(currentcolor, currentcolor) center / 1px 16px no-repeat;
+}
+
+.hero-split .hero-split-features:not(:has(.hero-split-toggle)) .hero-split-feature:last-child::after {
+  content: none;
+}
+
+.hero-split .hero-split-toggle {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.hero-split .hero-split-toggle::after {
+  content: '';
+  display: inline-block;
+  position: relative;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  background-color: currentcolor;
+  clip-path: polygon(25% 41.67%, 75% 41.67%, 50% 66.67%);
+  transition: transform 0.2s ease;
+}
+
+.hero-split .hero-split-toggle[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+/* --- CTA row --- */
+
+.hero-split .hero-split-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.hero-split .hero-split-actions .button-wrapper {
+  margin: 0;
+}
+
+/* keep CTAs side by side on mobile (global groups stack them full width) */
+main .hero-split .hero-split-actions a.button:any-link {
+  width: auto;
+}
+
+/* --- cut-out image --- */
+
+.hero-split .hero-split-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 250px;
+  margin: 0 auto;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.hero-split .hero-split-media picture,
+.hero-split .hero-split-media img {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: 250px;
+  object-fit: contain;
+}
+
+@media (width >= 600px) {
+  .hero-split {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .hero-split .hero-split-content {
+    flex: 1 0 0;
+  }
+
+  .hero-split .hero-split-content:not(:has(.hero-split-breadcrumb)) {
+    padding-top: 108px;
+  }
+
+  .hero-split .hero-split-breadcrumb {
+    padding: 40px 0;
+  }
+
+  .hero-split h1 {
+    padding: 8px 0;
+  }
+
+  .hero-split .hero-split-feature,
+  .hero-split .hero-split-toggle {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+    letter-spacing: 0.25px;
+  }
+
+  .hero-split .hero-split-toggle {
+    padding: 0 4px;
+  }
+
+  .hero-split .hero-split-actions {
+    margin-top: 32px;
+  }
+
+  .hero-split .hero-split-media {
+    flex: 1 0 0;
+    width: auto;
+    height: 424px;
+    margin: 0;
+  }
+
+  .hero-split .hero-split-media picture,
+  .hero-split .hero-split-media img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-split h1 {
+    font-size: 60px;
+    line-height: 72px;
+    letter-spacing: -2px;
+  }
+
+  .hero-split .hero-split-feature::after {
+    width: 32px;
+  }
+
+  .hero-split .hero-split-actions {
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .hero-split .hero-split-media {
+    max-width: 444px;
+    height: 535px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-split {
+    gap: 30px;
+  }
+
+  .hero-split .hero-split-media {
+    max-width: 605px;
+    height: 561px;
+  }
+
+  .hero-split .hero-split-media picture,
+  .hero-split .hero-split-media img {
+    width: 605px;
+    height: 561px;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variantName": "cards-links",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Grid of single-line link pills with a trailing arrow (1, 2 and 3 columns at mobile, 600px and 900px)",
+    "description": "White card; 3-column grid of light-grey pill links, label left and arrow icon right."
+  },
+  "contentPattern": {
+    "structure": "one row per tile, one cell holding a link; a row without a link renders as plain text",
+    "description": "Section hint is block; look-alike tiles in a wrapping 3-column grid, each linking to a detail page. Single-line link pills with trailing arrow in a 3-column grid; no title/description, much denser than cards-feature."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for dense \"Explore\" link lists with no title or description.",
+    "pagesUsing": [
+      "/index",
+      "/customer-care",
+      "/personal-banking/deposits/fixed-deposit/fd-calculator"
+    ],
+    "reuseCount": 3,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards (cards-feature) when tiles need a title and description.",
+  "sourceUrl": "https://www.icici.bank.in/campus-power"
+}

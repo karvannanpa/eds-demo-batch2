@@ -1,0 +1,335 @@
+/*
+ * Promo (poster) - ICICI .poster .poster__wrap (values from source computed styles).
+ * Two looks:
+ *  - .promo-poster-cta (source .poster__cta): app download - gradient heading,
+ *    QR code beside the heading from 900px, store badges below it on mobile and tablet.
+ *  - plain: brand statement - gradient heading + short text, right-aligned.
+ * Source breakpoints 691px / 1024px / 1254px map to 600px / 900px / 1200px.
+ */
+
+.promo-poster {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.promo-poster .promo-poster-heading {
+  margin: 0;
+  background: radial-gradient(145.57% 174.93% at 35.08% 32.5%, #f36421 0%, #ffd6c3 100%);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 52px;
+  letter-spacing: 0.25px;
+
+  /* source --text-shadow: painted over the clipped gradient, it darkens it by 10% */
+  text-shadow: rgb(0 0 0 / 10%) 0.55px 0.55px 0;
+}
+
+.promo-poster .promo-poster-text {
+  width: 227px;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  color: var(--icici-slate);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: 18px;
+  letter-spacing: var(--body-letter-spacing);
+  text-shadow: rgb(0 0 0 / 10%) 0.55px 0.55px 0;
+}
+
+/* --- app download (QR / store badges) --- */
+.promo-poster.promo-poster-cta {
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* QR code: desktop only */
+.promo-poster .promo-poster-qr {
+  display: none;
+  flex-shrink: 0;
+  width: 200px;
+  line-height: 0;
+}
+
+.promo-poster .promo-poster-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+}
+
+/* store badges: mobile and tablet, right-aligned */
+.promo-poster .promo-poster-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promo-poster .promo-poster-badges li {
+  margin: 0;
+}
+
+.promo-poster .promo-poster-badge {
+  display: block;
+  line-height: 0;
+}
+
+.promo-poster .promo-poster-badge img {
+  display: block;
+  width: 129px;
+  height: 40px;
+  object-fit: contain;
+}
+
+@media (width >= 600px) {
+  .promo-poster .promo-poster-heading {
+    font-size: 60px;
+    line-height: 72px;
+    letter-spacing: -2px;
+  }
+
+  .promo-poster .promo-poster-text {
+    width: 375px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0;
+  }
+
+  .promo-poster.promo-poster-cta {
+    gap: 48px;
+  }
+
+  .promo-poster .promo-poster-badges {
+    gap: 40px;
+  }
+
+  .promo-poster .promo-poster-badge img {
+    width: 262px;
+    height: 75px;
+  }
+}
+
+@media (width >= 900px) {
+  .promo-poster {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .promo-poster .promo-poster-heading {
+    margin-bottom: 24px;
+    font-size: 96px;
+    line-height: 115.2px;
+  }
+
+  .promo-poster .promo-poster-text {
+    flex-shrink: 0;
+    margin: 0;
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: 0.25px;
+  }
+
+  .promo-poster.promo-poster-cta {
+    align-items: flex-start;
+  }
+
+  .promo-poster.promo-poster-cta .promo-poster-heading {
+    flex: 0 1 713px;
+    margin-bottom: 0;
+  }
+
+  .promo-poster.promo-poster-has-qr .promo-poster-qr {
+    display: block;
+  }
+
+  .promo-poster.promo-poster-has-qr .promo-poster-badges {
+    display: none;
+  }
+}
+
+@media (width >= 1200px) {
+  .promo-poster {
+    gap: 32px;
+    max-width: 1064px;
+    margin: 0 auto;
+  }
+
+  .promo-poster .promo-poster-text {
+    width: 463px;
+  }
+
+  .promo-poster.promo-poster-cta {
+    gap: 48px;
+  }
+}
+
+/*
+ * Link list (source .poster__country, nri-banking "We are present globally"):
+ * gradient heading, decorative illustration top right behind it, and a right-aligned
+ * row of flag + label links separated by "|".
+ */
+.promo-poster.promo-poster-list {
+  position: relative;
+  display: block;
+}
+
+.promo-poster.promo-poster-list .promo-poster-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 280px;
+  margin: 0 0 24px;
+}
+
+.promo-poster .promo-poster-illustration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 159px;
+  line-height: 0;
+}
+
+.promo-poster .promo-poster-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.promo-poster .promo-poster-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 0;
+  max-width: 248px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.promo-poster .promo-poster-links li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: var(--icici-slate);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+}
+
+.promo-poster .promo-poster-links li:not(:last-child)::after {
+  content: "|";
+  margin: 0 4px;
+}
+
+.promo-poster .promo-poster-link {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.promo-poster .promo-poster-link:hover {
+  color: var(--icici-orange);
+}
+
+.promo-poster .promo-poster-link picture {
+  display: block;
+  line-height: 0;
+}
+
+.promo-poster .promo-poster-link img {
+  display: block;
+  width: 22px;
+  height: 13px;
+  margin: 3px 1px;
+  object-fit: cover;
+}
+
+.promo-poster .promo-poster-link-label {
+  margin-left: 4px;
+}
+
+@media (width >= 600px) {
+  .promo-poster.promo-poster-list .promo-poster-heading {
+    max-width: 480px;
+  }
+
+  .promo-poster .promo-poster-illustration {
+    width: 240px;
+  }
+
+  .promo-poster .promo-poster-links {
+    max-width: 480px;
+  }
+}
+
+@media (width >= 900px) {
+  .promo-poster.promo-poster-list .promo-poster-heading {
+    max-width: 840px;
+    margin-bottom: 48px;
+  }
+
+  .promo-poster .promo-poster-illustration {
+    width: 320px;
+  }
+
+  .promo-poster .promo-poster-links {
+    gap: 8px 0;
+    max-width: 946px;
+  }
+
+  .promo-poster .promo-poster-links li {
+    padding: 8px 0;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .promo-poster .promo-poster-links li:not(:last-child)::after {
+    margin: 0 8px;
+  }
+
+  .promo-poster .promo-poster-link img {
+    width: 36px;
+    height: 20px;
+    margin: 5px 2px;
+  }
+}
+
+/*
+ * Heading wipe on scroll-in (source `.scroll-animate.animating .poster-heading`): the right
+ * half is clipped while the poster waits below the fold, then it wipes in left to right,
+ * 150ms after the reveal starts, over the first half of 750ms linear keyframes (~375ms).
+ * The classes come from scripts/scroll-reveal.js (never set under reduced motion).
+ */
+main .scroll-reveal .promo-poster .promo-poster-heading {
+  clip-path: inset(0 50% 0 0);
+}
+
+main .scroll-reveal.scroll-reveal-animating .promo-poster .promo-poster-heading {
+  animation: promo-poster-heading-wipe 0.75s linear 0.15s forwards;
+}
+
+@keyframes promo-poster-heading-wipe {
+  0% {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  50%,
+  100% {
+    clip-path: inset(0);
+  }
+}

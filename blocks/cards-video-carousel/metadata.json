@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-video-carousel",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Featured video slides that rotate automatically, one full-width slide at a time",
+    "description": "Full-width white slides with rounded corners: thumbnail on the left (521px of 1224px), text panel on the right with a grey uppercase category pill ('PERSONAL | POCKETS'), the linked title and a heart (save) button. Below the slides: Previous, Pause / Play and Next round orange outline buttons. Below 900px the thumbnail sits above the text."
+  },
+  "contentPattern": {
+    "structure": "one row per slide: image cell (thumbnail, optional) | body cell with a category paragraph ('Category | Subcategory'), a heading with the title link, optional text paragraphs",
+    "description": "Cards content model (image | body) shown as a rotating carousel. Autoplay every 5 seconds; pauses on mouse hover and keyboard focus, stops with the Pause button, and does not start under prefers-reduced-motion. The heart saves the video in localStorage (key shared with cards-video-library). Share is not modelled."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for a short list (about 3 to 8) of featured videos or articles at the top of a video hub. The category paragraph is shown as a pill, the heading link is the title, the thumbnail links to the same URL.",
+    "pagesUsing": [
+      "/personal-banking/iplay"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-06"
+  },
+  "reuseGuidance": "Use cards-carousel for narrow side columns with peeking article cards and READ NOW links; use cards-video-library for the full, filterable list of videos.",
+  "sourceUrl": "https://www.icici.bank.in/personal-banking/iplay"
+}

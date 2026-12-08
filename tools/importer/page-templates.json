@@ -1,0 +1,963 @@
+{
+  "metadata": {
+    "projectType": "da"
+  },
+  "templates": [
+    {
+      "name": "business-banking",
+      "urls": [
+        "https://www.icici.bank.in/",
+        "https://www.icici.bank.in/business-banking",
+        "https://www.icici.bank.in/nri-banking"
+      ],
+      "representativeUrl": "https://www.icici.bank.in/",
+      "description": "To be named in naming step",
+      "blocks": [
+        {
+          "name": "hero-photo",
+          "instances": [
+            ".hero-banner-v5 .hero-banner-new",
+            ".hero-banner-v5 .hero-banner"
+          ]
+        },
+        {
+          "name": "cards-feature",
+          "instances": [
+            ".financial-products-grid .financial-products__cards",
+            ".things-you-will-need .NRI_tab_content"
+          ]
+        },
+        {
+          "name": "cards-quick-actions",
+          "instances": [
+            ".getsupport .get__support",
+            ".get-support-widget .get__support"
+          ]
+        },
+        {
+          "name": "cards-links",
+          "instances": [
+            ".column-container .entry-points .grid",
+            ".entry__point .grid"
+          ]
+        },
+        {
+          "name": "calculator-loan-emi",
+          "instances": [
+            ".column-container .home-page-loan-calculator-v2",
+            ".column-container .home-page-loan-calculator",
+            ".column-container .get__loan"
+          ]
+        },
+        {
+          "name": "cards-product",
+          "instances": [
+            ".discover-product .card-suggestion-widget .card__list-items",
+            ".card-suggestion-widget .card__list-items"
+          ]
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            ".trust-marker .trust-and-key__statistics"
+          ]
+        },
+        {
+          "name": "promo-poster",
+          "instances": [
+            ".poster .poster__wrap",
+            ".poster-component-country-variation .poster__country"
+          ]
+        },
+        {
+          "name": "calculator-fd",
+          "instances": [
+            ".fd-calculator-widget .fd-calc-gen"
+          ]
+        },
+        {
+          "name": "cards-redirect",
+          "instances": [
+            ".redirections .redirection"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "rc3-1",
+          "name": "Hero banner",
+          "selector": [
+            ".hero-banner-v5.aem-GridColumn",
+            ".hero-banner-v5"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-photo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3-2",
+          "name": "What do you need today",
+          "selector": [
+            ".financial-products-grid"
+          ],
+          "style": "center",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".financial-products-grid .financial-products__heading"
+          ]
+        },
+        {
+          "id": "rc3-3",
+          "name": "Get support quick actions",
+          "selector": [
+            ".getsupport",
+            ".get-support-widget"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-quick-actions"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3-4",
+          "name": "Open an Account + Choose Your Loan",
+          "selector": [
+            ".column-container"
+          ],
+          "style": "white, split, cols-5-7",
+          "blocks": [
+            "cards-links",
+            "calculator-loan-emi"
+          ],
+          "defaultContent": [
+            ".column-container .entry__point > .cmp__heading",
+            ".column-container .entry__point > .cta__btn",
+            ".column-container .get__loan .get__loan-title"
+          ]
+        },
+        {
+          "id": "rc3-5",
+          "name": "Exclusive programmes",
+          "selector": [
+            ".card-suggestion-widget.orange-shadow",
+            ".discover-product.tabs.panelcontainer"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-product"
+          ],
+          "defaultContent": [
+            ".card-suggestion-widget .card__sub-heading",
+            ".discover-product.cmp-card > .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc3-6",
+          "name": "The spirit behind our service",
+          "selector": [
+            ".trust-marker"
+          ],
+          "style": "center",
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            ".trust-marker .trust-and-key__heading",
+            ".trust-marker .trust-and-key__description",
+            ".trust-marker .trust-and-key__disclaimer"
+          ]
+        },
+        {
+          "id": "rc3-7",
+          "name": "Seamless mobile banking",
+          "selector": [
+            ".poster.cmp-spacing",
+            ".poster-component-country-variation"
+          ],
+          "style": null,
+          "blocks": [
+            "promo-poster"
+          ],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "personal-banking",
+      "urls": [
+        "https://www.icici.bank.in/campus-power",
+        "https://www.icici.bank.in/nri-banking/nriedge",
+        "https://www.icici.bank.in/personal-banking/accounts/savings-account",
+        "https://www.icici.bank.in/personal-banking/cards/credit-card",
+        "https://www.icici.bank.in/personal-banking/cards/prepaid-card/pockets",
+        "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit",
+        "https://www.icici.bank.in/personal-banking/help/online-safe-banking",
+        "https://www.icici.bank.in/personal-banking/loans/home-loan",
+        "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+        "https://www.icici.bank.in/personal-banking/ways-to-bank/mobile-banking/imobile",
+        "https://www.icici.bank.in/personal-banking/ways-to-bank/net-banking"
+      ],
+      "representativeUrl": "https://www.icici.bank.in/campus-power",
+      "description": "To be named in naming step",
+      "blocks": [
+        {
+          "name": "hero-split",
+          "instances": [
+            ".hero-banner .hero-widget",
+            ".hero-banner",
+            ".nri-banner"
+          ]
+        },
+        {
+          "name": "cards-product",
+          "instances": [
+            ".tab-card-list-widget .credit-card",
+            ".card-suggestion-widget .card__list-items",
+            ".discover-product-deposits .dep-subproducts__wrapper"
+          ]
+        },
+        {
+          "name": "steps",
+          "instances": [
+            ".steps-to-apply .steps-tp-apply"
+          ]
+        },
+        {
+          "name": "calculator-fd",
+          "instances": [
+            ".fd-calculator-widget .fd-calc-gen",
+            ".savings-account-calculator .savings_calc"
+          ]
+        },
+        {
+          "name": "cards-checklist",
+          "instances": [
+            ".product-summary .product-redirection-list",
+            ".best-for-v1 .product-redirection-list",
+            ".product-eligibility .tabs-small",
+            ".product-eligibility .product-eligibility__description-list",
+            ".why-get-it-from-us .whygetitfromus__content:has(.orange-tick)"
+          ]
+        },
+        {
+          "name": "calculator-edu-loan",
+          "instances": [
+            ".education-loan-calculator .edu-loan__calc"
+          ]
+        },
+        {
+          "name": "cards-feature",
+          "instances": [
+            ".product-list .product-list-wrapper",
+            ".product-benefits-v1 .max-benefits__lists",
+            ".discover-product .loan-suggestion-widget",
+            ".why-get-it-from-us .whygetitfromus__content:not(:has(.orange-tick))",
+            ".blog-video-article-filter .article-cards",
+            ".financial-products-grid .financial-products__cards",
+            ".third-party-offers .card__list"
+          ]
+        },
+        {
+          "name": "faq-list",
+          "instances": [
+            ".faq-widget .faq-section"
+          ]
+        },
+        {
+          "name": "cards-links",
+          "instances": [
+            ".entry-points .grid"
+          ]
+        },
+        {
+          "name": "cards-carousel",
+          "instances": [
+            ".blogs-and-videos .tab__content-wrapper:not(.video__blog) .tab__content-carousel",
+            ".blog-video-article-carousel .recommended-blogs-videos__wrapper",
+            ".promo-carousel .recommended-blogs-videos__wrapper"
+          ]
+        },
+        {
+          "name": "quote-review",
+          "instances": [
+            ".reviews-widget .common-slider__card"
+          ]
+        },
+        {
+          "name": "calculator-loan-emi",
+          "instances": [
+            ".home-loan-calculator-widget",
+            "div.card-emi-calculator",
+            ".personal-loan-calculator-widget"
+          ]
+        },
+        {
+          "name": "promo-poster",
+          "instances": [
+            ".poster .poster__wrap"
+          ]
+        },
+        {
+          "name": "cards-redirect",
+          "instances": [
+            ".redirections .redirection"
+          ]
+        },
+        {
+          "name": "ticker-logos",
+          "instances": [
+            ".best-for-v1 .marquee-wrap"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "rc3",
+          "name": "Hero",
+          "selector": [
+            ".hero-banner"
+          ],
+          "style": "orange",
+          "blocks": [
+            "hero-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Best For summary",
+          "selector": [
+            ".product-summary",
+            "#explore-all-your-education-needs"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-checklist"
+          ],
+          "defaultContent": [
+            ".product-summary .product-redirection-strip-text",
+            ".product-summary .product-redirection-title"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Education Loan EMI / Tax Benefit Calculator",
+          "selector": [
+            "div.education-loan-calculator.cmp-spacing",
+            "#education-loan-emi-tax-benefit-calculator-nbsp"
+          ],
+          "style": "white",
+          "blocks": [
+            "calculator-edu-loan"
+          ],
+          "defaultContent": [
+            ".education-loan-calculator .calc_comp-container > .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc7",
+          "name": "Campus Power - Your Solution for Education Loans",
+          "selector": [
+            ".product-list",
+            "#campus-power-your-solution-for-education-loans"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".product-list .product-list__title"
+          ]
+        },
+        {
+          "id": "rc8",
+          "name": "How to get Maximum Benefits of Campus Power",
+          "selector": [
+            "#how-to-get-maximum-benefits-of-campus-power",
+            "div.product-benefits-v1.blue-shadow:nth-of-type(6)"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            "#how-to-get-maximum-benefits-of-campus-power .max-benefits__wrapper > .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc10",
+          "name": "Campus Power Solutions (tabs heading)",
+          "selector": [
+            ".discover-product.cmp-card > .cmp__heading",
+            "#discover-product-d3b61a163b .discover-product.cmp-card > .cmp__heading"
+          ],
+          "style": "white",
+          "blocks": [],
+          "defaultContent": [
+            ".discover-product.cmp-card > .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc10-tab-canada",
+          "name": "Campus Power Solutions - Canada tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(1)",
+            "#discover-product-d3b61a163b-item-34279e8148-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(1)"
+          ]
+        },
+        {
+          "id": "rc10-tab-usa",
+          "name": "Campus Power Solutions - USA tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(2)",
+            "#discover-product-d3b61a163b-item-c0b4813e11-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(2)"
+          ]
+        },
+        {
+          "id": "rc10-tab-uk",
+          "name": "Campus Power Solutions - UK tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(3)",
+            "#discover-product-d3b61a163b-item-3179d4226b-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(3)"
+          ]
+        },
+        {
+          "id": "rc10-tab-germany",
+          "name": "Campus Power Solutions - Germany tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(4)",
+            "#discover-product-d3b61a163b-item-a78251a518-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(4)"
+          ]
+        },
+        {
+          "id": "rc10-tab-australia",
+          "name": "Campus Power Solutions - Australia tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(5)",
+            "#discover-product-d3b61a163b-item-a4fb1157c3-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(5)"
+          ]
+        },
+        {
+          "id": "rc10-tab-india",
+          "name": "Campus Power Solutions - India tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(6)",
+            "#discover-product-d3b61a163b-item-bbd3300d7e-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(6)"
+          ]
+        },
+        {
+          "id": "rc10-tab-others",
+          "name": "Campus Power Solutions - Others tab",
+          "selector": [
+            ".discover-product .tab__content > div:nth-of-type(7)",
+            "#discover-product-d3b61a163b-item-cacc930b1a-tabpanel"
+          ],
+          "style": "white, tabs",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            ".discover-product .tabs__list > button:nth-of-type(7)"
+          ]
+        },
+        {
+          "id": "rc11",
+          "name": "Explore our offerings around the world",
+          "selector": [
+            "#explore-our-offerings-around-the-world",
+            "div.product-benefits-v1.blue-shadow:nth-of-type(9)"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            "#explore-our-offerings-around-the-world .max-benefits__wrapper > .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc12",
+          "name": "About Campus Power",
+          "selector": [
+            "div.faq-widget.orange-shadow",
+            "#about-campus-power"
+          ],
+          "style": "white",
+          "blocks": [
+            "faq-list"
+          ],
+          "defaultContent": [
+            "div.faq-widget.orange-shadow .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc13",
+          "name": "Explore",
+          "selector": [
+            ".entry-points",
+            "#explore"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-links"
+          ],
+          "defaultContent": [
+            ".entry-points .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc14",
+          "name": "Campus Power FAQs + Blogs",
+          "selector": [
+            ".column-container",
+            ".column-control.grid"
+          ],
+          "style": "white, split",
+          "blocks": [
+            "faq-list",
+            "cards-carousel"
+          ],
+          "defaultContent": [
+            ".column-container .faqs-widgets > .cmp__heading",
+            ".column-container .faq-link",
+            ".blogs-and-videos .blogs__videos-title-text",
+            ".blogs-and-videos .tabs__list"
+          ]
+        },
+        {
+          "id": "rc15",
+          "name": "Take a word from our customers",
+          "selector": [
+            ".reviews-widget",
+            "#take-a-word-from-our-customers"
+          ],
+          "style": "white",
+          "blocks": [
+            "quote-review"
+          ],
+          "defaultContent": [
+            ".reviews-widget .cmp__heading"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fixed-deposit",
+      "urls": [
+        "https://www.icici.bank.in/customer-care",
+        "https://www.icici.bank.in/find-atm-branch",
+        "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
+        "https://www.icici.bank.in/servicecharges-and-fees"
+      ],
+      "representativeUrl": "https://www.icici.bank.in/customer-care",
+      "description": "Service and information pages (customer care, ATM/branch finder, FD interest rates, service charges): breadcrumb + H1 title, white check-item and link-pill cards, rate tables, FAQ accordions, redirect tile and app poster on the grey page background.",
+      "blocks": [
+        {
+          "name": "cards-checklist",
+          "instances": [
+            ".why-get-it-from-us .whygetitfromus__content:has(.orange-tick)"
+          ]
+        },
+        {
+          "name": "cards-redirect",
+          "instances": [
+            ".redirections .redirection"
+          ]
+        },
+        {
+          "name": "cards-links",
+          "instances": [
+            ".entry-points .grid",
+            ".entry__point .grid"
+          ]
+        },
+        {
+          "name": "promo-poster",
+          "instances": [
+            ".poster .poster__wrap"
+          ]
+        },
+        {
+          "name": "calculator-fd",
+          "instances": [
+            ".fd-calculator-widget .fd-calc-gen"
+          ]
+        },
+        {
+          "name": "faq-list",
+          "instances": [
+            ".column-container .faq-widget .faq-section",
+            ".faq-widget .faq-section"
+          ]
+        },
+        {
+          "name": "cards-carousel",
+          "instances": [
+            ".blogs-and-videos .tab__content-wrapper:not(.video__blog) .tab__content-carousel"
+          ]
+        },
+        {
+          "name": "table-rates",
+          "instances": [
+            ".interest-rates-table",
+            ".text-rte .rte-content div.table > table"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "rc3-1",
+          "name": "Page title",
+          "selector": [
+            "div.breadcrumb",
+            "div.breadcrumb + div.text-rte"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".breadcrumb .breadcrumb__list",
+            "div.breadcrumb + div.text-rte .rte-content"
+          ]
+        },
+        {
+          "id": "rc3-2",
+          "name": "Connect with us 24/7 from anywhere",
+          "selector": [
+            "div.why-get-it-from-us:has(#connect-with-us-247-from-anywhere)",
+            "div.why-get-it-from-us:not(.cmp-spacing)"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-checklist"
+          ],
+          "defaultContent": [
+            "#connect-with-us-247-from-anywhere .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc3-3",
+          "name": "Safety advisory",
+          "selector": [
+            "div.text-rte.cmp-spacing-24"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "div.text-rte.cmp-spacing-24 .rte-content"
+          ]
+        },
+        {
+          "id": "rc3-4",
+          "name": "Bank easy with WhatsApp",
+          "selector": [
+            "div.redirections",
+            "#bank-easy-with-whatsapp"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-redirect"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Fraud reporting",
+          "selector": [
+            "div.why-get-it-from-us:has(#fraud-reporting)",
+            "div.why-get-it-from-us.cmp-spacing"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-checklist"
+          ],
+          "defaultContent": [
+            "#fraud-reporting .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc6",
+          "name": "Transaction confirmation numbers",
+          "selector": [
+            "div.conclusion.cmp-spacing",
+            ".conclusion .conclusion__wrap"
+          ],
+          "style": "light-grey",
+          "blocks": [],
+          "defaultContent": [
+            ".conclusion__wrap .conclusion-heading",
+            ".conclusion__wrap .conclusion-text"
+          ]
+        },
+        {
+          "id": "rc7",
+          "name": "Quick links",
+          "selector": [
+            "div.entry-points",
+            "#quick-links"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-links"
+          ],
+          "defaultContent": [
+            ".entry-points .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc9",
+          "name": "Seamless Mobile Banking",
+          "selector": [
+            "div.poster.cmp-spacing",
+            "#seamless-mobile-banking"
+          ],
+          "style": null,
+          "blocks": [
+            "promo-poster"
+          ],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "fixed-deposit-2",
+      "urls": [
+        "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-calculator"
+      ],
+      "representativeUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-calculator",
+      "description": "FD calculator page: breadcrumb + H1 title with CTAs on the grey page background, white fixed-deposit calculator card, dark redirect tile, About accordion card, FAQs + Blogs/Videos split cards and a related-pages link-pill card.",
+      "blocks": [
+        {
+          "name": "calculator-fd",
+          "instances": [
+            ".fd-calculator-widget .fd-calc-gen"
+          ]
+        },
+        {
+          "name": "cards-redirect",
+          "instances": [
+            ".redirections .redirection"
+          ]
+        },
+        {
+          "name": "faq-list",
+          "instances": [
+            ".column-container .faq-widget .faq-section",
+            ".faq-widget .faq-section"
+          ]
+        },
+        {
+          "name": "cards-carousel",
+          "instances": [
+            ".blogs-and-videos .tab__content-wrapper:not(.video__blog) .tab__content-carousel"
+          ]
+        },
+        {
+          "name": "cards-links",
+          "instances": [
+            ".entry-points .grid"
+          ]
+        }
+      ],
+      "urlPattern": "/personal-banking/deposits/fixed-deposit/*",
+      "sections": [
+        {
+          "id": "rc3",
+          "name": "Page title (breadcrumb, H1, intro, CTAs)",
+          "selector": [
+            "div.breadcrumb",
+            "div.text-rte:has(h1)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".breadcrumb .breadcrumb__list",
+            "div.text-rte:has(h1) .rte-content"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Fixed Deposit calculator",
+          "selector": [
+            "div.fd-calculator-widget"
+          ],
+          "style": "white",
+          "blocks": [
+            "calculator-fd"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6",
+          "name": "Find the Right Deposit for Your Needs",
+          "selector": [
+            "div.redirections"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-redirect"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc7",
+          "name": "About Fixed Deposit calculator",
+          "selector": [
+            "div.faq-widget.cmp-spacing"
+          ],
+          "style": "white",
+          "blocks": [
+            "faq-list"
+          ],
+          "defaultContent": [
+            ".faq-widget.cmp-spacing .cmp__heading"
+          ]
+        },
+        {
+          "id": "rc8",
+          "name": "FAQs + Blogs and Videos",
+          "selector": [
+            "div.column-container"
+          ],
+          "style": "white, split, cols-8-4",
+          "blocks": [
+            "faq-list",
+            "cards-carousel"
+          ],
+          "defaultContent": [
+            ".column-container .faqs-widgets > .cmp__heading",
+            ".column-container .faq-link",
+            ".blogs-and-videos .blogs__videos-title-text",
+            ".blogs-and-videos .tabs__list"
+          ]
+        },
+        {
+          "id": "rc11",
+          "name": "Explore Fixed Deposit related pages",
+          "selector": [
+            "div.entry-points"
+          ],
+          "style": "white",
+          "blocks": [
+            "cards-links"
+          ],
+          "defaultContent": [
+            ".entry-points .cmp__heading"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "personal-banking-2",
+      "urls": [
+        "https://www.icici.bank.in/personal-banking/iplay"
+      ],
+      "representativeUrl": "https://www.icici.bank.in/personal-banking/iplay",
+      "description": "iPlay video hub: breadcrumb, eyebrow, H1 and subline on the grey page background, a featured-video autoplay carousel and a filterable, searchable video library grid (all on the page background).",
+      "blocks": [
+        {
+          "name": "cards-video-carousel",
+          "instances": [
+            ".blog-video-article-carousel .video-carousel"
+          ]
+        },
+        {
+          "name": "cards-video-library",
+          "instances": [
+            ".blog-video-article-filter .blog-video-filter"
+          ]
+        }
+      ],
+      "urlPattern": "/personal-banking/*",
+      "sections": [
+        {
+          "id": "rc3-1",
+          "name": "Page title",
+          "selector": [
+            "div.breadcrumb",
+            "div.page-heading-section"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".breadcrumb .breadcrumb__list",
+            ".page-heading-section .page-title-wrap"
+          ]
+        },
+        {
+          "id": "rc3-2",
+          "name": "Featured videos carousel",
+          "selector": [
+            "div.blog-video-article-carousel"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-video-carousel"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3-3",
+          "name": "Video library (filter + grid)",
+          "selector": [
+            "div.blog-video-article-filter"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-video-library"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}
